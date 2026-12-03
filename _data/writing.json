@@ -1,5 +1,34 @@
 [
   {
+    "title": "How to adapt Chinese LLMs to the European market",
+    "authors": "Iker García-Ferrero. Based on joint work with David Montero, Román Orús.",
+    "summary": "Chinese open-weight LLMs refuse or deflect on politically sensitive topics. An interactive walkthrough of steering vectors, which remove those refusals at inference time without retraining: from 92% to 24% on Qwen3-Next-80B, while 99% of harmful requests are still refused.",
+    "links": [
+      {
+        "label": "Blog Post",
+        "url": "/blog/chinese-llms-europe/"
+      },
+      {
+        "label": "Paper",
+        "url": "https://arxiv.org/abs/2512.16602"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/CompactifAI/LLM-Refusal-Evaluation"
+      },
+      {
+        "label": "Dataset",
+        "url": "https://huggingface.co/datasets/MultiverseComputingCAI/llm-refusal-evaluation"
+      },
+      {
+        "label": "Model",
+        "url": "https://huggingface.co/MultiverseComputingCAI/Qwen3-Next-80B-A3B-Thinking-Uncensored"
+      }
+    ],
+    "publisher": "This site",
+    "date": "2026-12-03"
+  },
+  {
     "title": "Optimizing KL loss: how to fit long context distillation into your VRAM",
     "authors": "Iker García-Ferrero. Based on joint work with Bakbergen Ryskulov, David Montero, David Jansen, Ali Hashemi, Jezabel R. Garcia, Antonio Tiene, Román Orús.",
     "summary": "An interactive walkthrough of a KL loss kernel that computes exact distillation losses and gradients chunk by chunk, without storing the vocabulary-sized logits: 11.6× less memory and 3.3× faster at 256K tokens.",
