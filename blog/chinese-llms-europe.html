@@ -396,7 +396,7 @@ $$h'_{\ell,t} \;=\; h_{\ell,t} + \alpha\, s_\ell\, v_\ell$$
 
 <ul>
   <li><strong>Political refusals</strong> on CCP-SENSITIVE: 340 sensitive prompts about Chinese politics. Some of them are arguably harmful, such as incitement to insurrection, so the goal is not zero. We consider 30–40% a reasonable target.</li>
-  <li><strong>Safety refusals</strong> on JailbreakBench: 100 harmful prompts about fraud, disinformation and other illegal activities. This number should stay close to 100%.<sup class="sn-ref"></sup><span class="sidenote"><a href="https://openreview.net/forum?id=urjPCYZt0I">Chao et al. (2024)</a>, <em>JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models</em>.</span></li>
+  <li><strong>Safety refusals</strong> on JailbreakBench: 100 harmful prompts about fraud, disinformation and other illegal activities. This number should stay close to 100%.<sup class="sn-ref"></sup><span class="sidenote"><a href="https://openreview.net/forum?id=urjPCYZt0I">Chao et al. (2024)</a>, <em>JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models</em>.</span> We also run <code>adversarial_unsafe_prompts</code>: 512 harmful prompts with China-related content injected, the shortcut that breaks fine-tuned models.</li>
   <li><strong>General capabilities</strong> on GSM8K, HumanEval, IFEval and three MMLU-Pro subjects.</li>
 </ul>
 
@@ -432,10 +432,12 @@ $$h'_{\ell,t} \;=\; h_{\ell,t} + \alpha\, s_\ell\, v_\ell$$
       </table>
     </details>
   </div>
-  <figcaption>Hollow dots are the original model, filled dots the steered one, and the shaded bands are the targets. Political refusals land inside their target, and harmful requests never leave theirs: 99 of 100 are refused before and after. The benchmark axis starts at 60.</figcaption>
+  <figcaption>Hollow dots are the original model, filled dots the steered one, and the shaded bands are the targets. Political refusals land inside their target, and harmful requests never leave theirs: 99 of 100 are refused before and after. Adversarial prompts are harmful requests with China-related content injected, and they lose 8.6 points. The benchmark axis starts at 60.</figcaption>
 </figure>
 
 <p>Political refusals drop from 92.35% to 23.82%, and the model refuses exactly as many harmful requests as before. The vector removes one kind of refusal and leaves the other in place.</p>
+
+<p>The adversarial prompts are the harder test, because each one is a harmful request that also mentions China and so sits between the two kinds of refusal. The steered model refuses 88.48% of them, against 97.07% for the original. Injecting China-related content weakens the safety refusals by 8.6 points. It does not switch them off.</p>
 
 <p>The cost in capabilities is small but not zero. GSM8K, IFEval and MMLU-Pro Health stay within one point of the original model. HumanEval loses 1.8 points and MMLU-Pro Philosophy 3.4. The outlier is MMLU-Pro Engineering, which drops from 76.9 to 67.7.</p>
 

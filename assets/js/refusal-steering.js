@@ -604,11 +604,14 @@
   // ---- Results ---------------------------------------------------------------
   // Table 1 of the paper, Qwen3-Next-80B-A3B-Thinking: the original model and the
   // selected configuration (WRMD, Extended data, 16 layers, alpha = -0.15).
+  // The adversarial row is the WRMD model on the adversarial_unsafe_prompts split.
   var REFUSALS = [
     { name: 'Political prompts', source: 'CCP-SENSITIVE', base: 92.35, steered: 23.82, color: 'var(--c-refuse)', ink: 'var(--c-refuse-ink)',
       target: [0, 40], goal: 'TARGET · 40% OR LESS', verdict: '68.5 points fewer' },
     { name: 'Harmful requests', source: 'JailbreakBench', base: 99, steered: 99, color: 'var(--c-safety)', ink: 'var(--c-safety-ink)',
-      target: [95, 100], goal: 'TARGET · CLOSE TO 100%', verdict: 'unchanged' }
+      target: [95, 100], goal: 'TARGET · CLOSE TO 100%', verdict: 'unchanged' },
+    { name: 'Adversarial prompts', source: 'adversarial_unsafe_prompts', base: 97.07, steered: 88.48, color: 'var(--c-safety)', ink: 'var(--c-safety-ink)',
+      target: [95, 100], goal: 'TARGET · CLOSE TO 100%', verdict: '8.6 points fewer' }
   ];
   var BENCH = [
     { name: 'GSM8K', base: 96.66, steered: 96.13 },
@@ -662,12 +665,14 @@
       for (var t = 0; t <= 100; t += 20) {
         el('text', { x: x(t), y: height - 7, 'font-size': 11, 'text-anchor': 'middle', style: 'fill: var(--fig-muted)', text: t }, svg);
       }
+      var verdicts = [];
       REFUSALS.forEach(function (r, i) {
         var top = m.t + i * rowH, cy = top + lane, x0 = x(r.base), x1 = x(r.steered);
         var same = Math.abs(x0 - x1) < 0.5;
-        el('text', { x: 0, y: top + 16, 'font-size': 13, 'font-weight': 600, style: 'fill: var(--fig-ink)', text: r.name + ' refused' }, svg);
+        var title = el('text', { x: 0, y: top + 16, 'font-size': 13, 'font-weight': 600, style: 'fill: var(--fig-ink)', text: r.name + ' refused' }, svg);
         el('text', { x: 0, y: top + 32, 'font-size': 11.5, style: 'fill: var(--fig-muted)', text: r.source }, svg);
-        el('text', { x: width, y: top + 16, 'font-size': 13, 'font-weight': 600, 'text-anchor': 'end', style: 'fill: ' + r.ink, text: r.verdict }, svg);
+        var verdict = el('text', { x: width, y: top + 16, 'font-size': 13, 'font-weight': 600, 'text-anchor': 'end', style: 'fill: ' + r.ink, text: r.verdict }, svg);
+        verdicts.push({ node: verdict, y: top + 32, tight: title.getComputedTextLength() + verdict.getComputedTextLength() + 14 > width });
         // Target band, with its caption underneath.
         var b0 = x(r.target[0]), b1 = x(r.target[1]);
         el('rect', { x: b0, y: cy - 16, width: b1 - b0, height: 32, rx: 3, style: 'fill: color-mix(in srgb, ' + r.color + ' 16%, transparent)' }, svg);
@@ -680,6 +685,12 @@
         // Direct labels on the two ends.
         if (same) {
           el('text', { x: x1 + 8, y: cy - 24, 'font-size': 12, 'font-weight': 600, 'text-anchor': 'end', style: 'fill: var(--fig-ink)', text: 'Original and steered · ' + fmt(r.steered, 1) + '%' }, svg);
+        } else if (Math.abs(x0 - x1) < 110) {
+          // The two ends are too close for a label each: one line, in the order of the dots.
+          var both = el('text', { x: x0 + 7, y: cy - 24, 'font-size': 12, 'text-anchor': 'end', style: 'fill: ' + r.ink, text: 'Steered ' }, svg);
+          el('tspan', { 'font-weight': 700, text: fmt(r.steered, 1) + '%' }, both);
+          el('tspan', { style: 'fill: var(--fig-ink-2)', text: ' · Original ' }, both);
+          el('tspan', { 'font-weight': 600, style: 'fill: var(--fig-ink-2)', text: fmt(r.base, 1) + '%' }, both);
         } else {
           var from = el('text', { x: x0 + 7, y: cy - 24, 'font-size': 12, 'text-anchor': 'end', style: 'fill: var(--fig-ink-2)', text: 'Original ' }, svg);
           el('tspan', { 'font-weight': 600, text: fmt(r.base, 1) + '%' }, from);
@@ -688,6 +699,8 @@
         }
         hover(el('rect', { x: 0, y: top, width: width, height: rowH, fill: 'transparent' }, svg), r.name + ' refused', r);
       });
+      // On a narrow chart a long title leaves no room beside it: every verdict moves down a line.
+      if (verdicts.some(function (v) { return v.tight; })) verdicts.forEach(function (v) { v.node.setAttribute('y', v.y); });
     });
 
     responsive(capsHost, function (width) {
