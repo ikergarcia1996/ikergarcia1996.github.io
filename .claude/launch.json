@@ -14,6 +14,12 @@
         "bundle install && bundle exec jekyll serve --host 0.0.0.0 --baseurl '' --watch --force_polling"
       ],
       "port": 4000
+    },
+    {
+      "name": "hf-blog-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4100", "--bind", "127.0.0.1", "--directory", "/Users/iker.garcia/Documents/HuggingFace-Blog/chinese-llms-europe"],
+      "port": 4100
     }
   ]
 }

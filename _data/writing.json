@@ -2,7 +2,7 @@
   {
     "title": "How to adapt Chinese LLMs to the European market",
     "authors": "Iker García-Ferrero. Based on joint work with David Montero, Román Orús.",
-    "summary": "Chinese open-weight LLMs refuse or deflect on politically sensitive topics. An interactive walkthrough of steering vectors, which remove those refusals at inference time without retraining: from 92% to 24% on Qwen3-Next-80B, while 99% of harmful requests are still refused.",
+    "summary": "Chinese open-weights models sit at the frontier of reasoning and multilingual performance, but ship with baked-in political filtering. Refusal steering removes unwanted censorship (or adds targeted guardrails) at inference time, with zero retraining and no new bias.",
     "links": [
       {
         "label": "Blog Post",
