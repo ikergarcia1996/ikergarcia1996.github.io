@@ -8,7 +8,9 @@ experience:
     logo: /icons/multiverse-mark.png
     current: true
     points:
-      - Training large language models, from data acquisition and pipeline development to pre-training, fine-tuning, reinforcement learning, and optimization at scale.
+      - Currently working on physical AI models.
+      - Training large language models, from data acquisition and pipeline development to pre-training, fine-tuning, reinforcement learning, and optimization at scale. This includes a proprietary model trained from scratch for European languages with the company's [model factory](https://multiversecomputing.com/model-factory).
+      - Adapting other LLMs to the EU market and its languages, including [Chinese open-weights models](/blog/chinese-llms-europe/).
 
   - id: multiverse
     title: LLM Researcher
