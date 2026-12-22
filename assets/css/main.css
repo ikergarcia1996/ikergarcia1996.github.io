@@ -328,6 +328,7 @@ html:not(.js) .header-tools { display: none; }
   letter-spacing: -.022em;
 }
 .hero-role { margin: 0; font-weight: 500; line-height: 1.55; color: var(--text); }
+.hero-role a { white-space: nowrap; }
 .hero a:not(:hover) { color: inherit; }
 .hero a {
   text-decoration: underline;
