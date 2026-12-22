@@ -1,10 +1,11 @@
 [
   {
+    "id": "hypernova",
     "title": "Hypernova-60B",
     "organization": "Multiverse Computing",
     "category": "Model compression",
     "year": 2026,
-    "image": "/icons/multiverse.png",
+    "image": "/icons/multiverse-mark.png",
     "description": "A compressed language model for agentic workflows and tool use.",
     "contribution": "Contributed to model development, optimized inference and distillation pipelines, and built synthetic training-data pipelines.",
     "links": [
@@ -19,6 +20,7 @@
     ]
   },
   {
+    "id": "flux-krea",
     "title": "FLUX.1 Krea",
     "organization": "Krea · Black Forest Labs",
     "category": "Image generation",
@@ -38,6 +40,7 @@
     ]
   },
   {
+    "id": "gollie",
     "title": "GoLLIE",
     "organization": "HiTZ",
     "category": "Information extraction",
@@ -61,6 +64,7 @@
     ]
   },
   {
+    "id": "latxa",
     "title": "Latxa",
     "organization": "HiTZ",
     "category": "Language & scale",
@@ -80,11 +84,12 @@
     ]
   },
   {
+    "id": "medical-mt5",
     "title": "Medical-mT5",
     "organization": "HiTZ",
     "category": "Multilingual NLP",
     "year": 2024,
-    "image": "/icons/medical-mt5.png",
+    "image": "/icons/medical-mt5-mark.png",
     "description": "An open multilingual text-to-text language model for the medical domain.",
     "contribution": "Contributed to model development and co-authored the MedicalMT5 paper as first author.",
     "links": [
@@ -99,11 +104,12 @@
     ]
   },
   {
+    "id": "veridika",
     "title": "Veridika.ai",
     "organization": "Personal project",
     "category": "Agents & evidence",
     "year": 2025,
-    "image": "/icons/veridika.png",
+    "image": "/icons/veridika-mark.png",
     "description": "An AI agent framework for real-time fact-checking.",
     "contribution": "Building the agent framework and its online demo.",
     "links": [

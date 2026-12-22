@@ -1,23 +1,21 @@
-<header class="page-header" role="banner"
-        style="--banner: url('{{ '/images/Banner_blue.png' | relative_url }}')">
-  <div class="header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}">
-      {% if page.home %}<h1 class="project-name">{{ site.title }}</h1>{% else %}<span class="project-name">{{ site.title }}</span>{% endif %}
-    </a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
 
     <nav class="site-nav" aria-label="Primary">
       {% for item in site.nav %}
-        {% assign target = item.url | relative_url %}
-        {% if page.url == item.url %}
-          {% assign is_active = true %}
-        {% elsif page.layout == 'post' and item.url == '/blog.html' %}
-          {% assign is_active = true %}
-        {% else %}
-          {% assign is_active = false %}
-        {% endif %}
-        <a href="{{ target }}" class="nav-link{% if is_active %} is-active{% endif %}"{% if is_active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% assign is_active = false %}
+        {% if page.url == item.url %}{% assign is_active = true %}{% endif %}
+        {% if page.layout == 'post' and item.url == '/blog.html' %}{% assign is_active = true %}{% endif %}
+        <a href="{{ item.url | relative_url }}" class="nav-link{% if is_active %} is-active{% endif %}"{% if is_active %} aria-current="page"{% endif %}>{% if item.short %}<span class="label-full">{{ item.title | escape }}</span><span class="label-short">{{ item.short | escape }}</span>{% else %}{{ item.title | escape }}{% endif %}</a>
       {% endfor %}
+    </nav>
 
+    <div class="header-tools">
+      <button type="button" class="search-open" aria-haspopup="dialog">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+        <span>Search</span><kbd aria-hidden="true">/</kbd>
+      </button>
       <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
         <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
@@ -27,6 +25,6 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
-    </nav>
+    </div>
   </div>
 </header>

@@ -8,13 +8,13 @@
 
   /* Figure tokens: one palette shared by every figure in a post. */
   --fig-surface: #ffffff;
-  --fig-ink: #1f2733;
-  --fig-ink-2: #52606f;
-  --fig-muted: #8a96a3;
-  --fig-grid: #e7ecf1;
-  --fig-axis: #c5ced8;
-  --fig-ring: rgba(15, 23, 42, 0.08);
-  --fig-soft: #f3f6f9;
+  --fig-ink: #16213d;
+  --fig-ink-2: #4b5976;
+  --fig-muted: #5d6b87;
+  --fig-grid: #e5edf4;
+  --fig-axis: #bfccdb;
+  --fig-ring: rgba(14, 24, 48, 0.09);
+  --fig-soft: #f0f6fa;
 
   --s-fused: #2a78d6;        /* fused chunked KL */
   --s-fused-soft: rgba(42, 120, 214, 0.14);
@@ -25,24 +25,24 @@
   --s-grad: #6250d6;         /* gradients in the kernel diagram */
   --s-grad-soft: rgba(98, 80, 214, 0.16);
   --s-teacher: #eda100;      /* sparse teacher entries */
-  --s-neutral: #d5dce4;      /* weights and activations at rest */
-  --s-neutral-2: #b8c3cf;
+  --s-neutral: #d3dde8;      /* weights and activations at rest */
+  --s-neutral-2: #b4c2d3;
 
   /* Memory components in the 32K trace: quiet steps of one gray. */
-  --m-weights: #56626f;
-  --m-optim: #8f9aa7;
-  --m-acts: #cdd5de;
+  --m-weights: #4b5976;
+  --m-optim: #8a99b5;
+  --m-acts: #c9d5e3;
 }
 
 [data-theme="dark"] .post {
-  --fig-surface: #141a21;
-  --fig-ink: #e6edf3;
-  --fig-ink-2: #b6c2ce;
-  --fig-muted: #7f8c99;
-  --fig-grid: #222b36;
-  --fig-axis: #34404d;
+  --fig-surface: #121b31;
+  --fig-ink: #e6edfa;
+  --fig-ink-2: #b4c1da;
+  --fig-muted: #8898b8;
+  --fig-grid: #1e2a48;
+  --fig-axis: #36476f;
   --fig-ring: rgba(255, 255, 255, 0.08);
-  --fig-soft: #1a212a;
+  --fig-soft: #18233f;
 
   --s-fused: #3987e5;
   --s-fused-soft: rgba(57, 135, 229, 0.2);
@@ -53,12 +53,12 @@
   --s-grad: #9085e9;
   --s-grad-soft: rgba(144, 133, 233, 0.2);
   --s-teacher: #c98500;
-  --s-neutral: #2c3642;
-  --s-neutral-2: #3d4957;
+  --s-neutral: #293755;
+  --s-neutral-2: #3b4b70;
 
-  --m-weights: #a3aebb;
-  --m-optim: #6b7785;
-  --m-acts: #3a4552;
+  --m-weights: #a4b2cf;
+  --m-optim: #6a7a9c;
+  --m-acts: #384767;
 }
 
 /* ---- Header ---------------------------------------------------------------- */
@@ -70,13 +70,10 @@
 }
 .main-content .post-eyebrow {
   margin: 0 0 1.25rem;
-  font-size: .8rem;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-size: .98rem;
   color: var(--text-muted);
 }
-.post-eyebrow a { color: inherit; }
+.post-eyebrow a { font-weight: 550; }
 .main-content .post-title {
   margin: 0 0 1.25rem;
   font-size: clamp(2.1rem, 5.4vw, 3.2rem);
@@ -103,15 +100,15 @@
 }
 .post-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
 .post-byline > div { display: flex; flex-direction: column; line-height: 1.35; }
-.post-author { font-weight: 600; font-size: .95rem; }
-.post-date { color: var(--text-muted); font-size: .85rem; }
+.post-author { font-weight: 600; font-size: .98rem; }
+.post-date { color: var(--text-muted); font-size: .92rem; }
 .post-resources { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .post-resources a {
-  padding: .3rem .8rem;
+  padding: .38rem .95rem;
   border: 1px solid var(--border);
   border-radius: 99px;
-  font-size: .82rem;
-  font-weight: 600;
+  font-size: .92rem;
+  font-weight: 550;
   color: var(--text);
   background: var(--bg-elev);
 }
@@ -366,7 +363,7 @@
 }
 .callout strong { color: var(--fig-ink); }
 
-.data-table { margin-top: 1rem; font-size: .82rem; }
+.data-table { margin-top: 1rem; font-size: .82rem; overflow-x: auto; }
 .data-table summary { color: var(--fig-muted); font-weight: 600; font-size: .8rem; }
 .data-table table { width: 100%; margin-top: .75rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .data-table th, .data-table td { padding: .4rem .5rem; text-align: right; border-bottom: 1px solid var(--fig-grid); }
@@ -564,7 +561,7 @@
 .cr-a { font-size: 1.05rem; color: var(--fig-muted); text-decoration: line-through; text-decoration-color: var(--fig-axis); }
 .cr-arrow { color: var(--fig-muted); text-align: center; }
 .cr-b { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--fig-ink); }
-.cr-x { justify-self: end; font-size: .8rem; font-weight: 600; color: var(--s-fused); }
+.cr-x { justify-self: end; font-size: .8rem; font-weight: 600; color: color-mix(in srgb, var(--s-fused) 75%, var(--fig-ink)); }
 @media (max-width: 44em) {
   .compare-row { grid-template-columns: auto 1.2rem auto 1fr; gap: .2rem .6rem; }
   .cr-k { grid-column: 1 / -1; }

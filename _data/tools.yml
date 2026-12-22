@@ -1,0 +1,77 @@
+# "Projects & tools" on the Models & code page, newest first.
+- id: ai-generated-gtav
+  title: AI-Generated GTAV
+  year: 2025
+  text: A deep learning project that uses Diffusion Transformers (DiT) to generate Grand Theft Auto V driving footage.
+  label: GitHub Repository
+  url: https://github.com/ikergarcia1996/AI-Generated-GTAV
+
+- id: noticia
+  title: NoticIA
+  year: 2024
+  text: LLM finetuning and evaluation library for the NoticIA dataset of 850 Spanish news with human-written summaries.
+  label: GitHub Repository
+  url: https://github.com/ikergarcia1996/NoticIA
+
+- id: clickbait-fighter
+  title: Clickbait Fighter
+  year: 2024
+  text: AI that generates one-sentence summaries of clickbait news articles. Trained on 8×A100; deployed with vLLM and Ray.
+  label: Link to the app
+  url: https://iker-clickbaitfighter.hf.space/
+
+- id: sequence-labeling-llms
+  title: Sequence Labeling with LLMs
+  year: 2024
+  text: Sequence labelling with LLMs via Text2Text constrained generation, built on Transformers + Accelerate.
+  label: GitHub Repository
+  url: https://github.com/ikergarcia1996/Sequence-Labeling-LLMs
+
+- id: t-projection
+  title: T-Projection
+  year: 2023
+  text: High-quality annotation projection for sequence labeling datasets, built on Transformers + Accelerate.
+  label: GitHub Repository
+  url: https://github.com/ikergarcia1996/T-Projection
+
+- id: lm-contamination-index
+  title: LM Contamination Index
+  year: 2023
+  text: Manually curated database of contamination evidence for language models.
+  label: Web Page
+  url: https://hitz-zentroa.github.io/lm-contamination/
+
+- id: context-enriched-ner
+  title: Context-enriched multilingual NER
+  year: 2023
+  text: Candidate generation + knowledge-base linking + fine-grained classification using retrieved knowledge.
+  label: GitHub Repository
+  url: https://github.com/ikergarcia1996/Context-enriched-NER
+
+- id: easy-translate
+  title: Easy-Translate
+  year: 2023
+  text: Translate large text files with a single command. Easy for beginners, customizable for power users.
+  label: GitHub Repository
+  url: https://github.com/ikergarcia1996/Easy-Translate
+
+- id: easy-label-projection
+  title: Easy Label Projection
+  year: 2022
+  text: Project labels across datasets using mGiza, FastAlign, SimAlign or AWESOME to generate resources for low-resource languages.
+  label: GitHub Repository
+  url: https://github.com/ikergarcia1996/Easy-Label-Projection
+
+- id: metavec
+  title: MetaVec
+  year: 2021
+  text: Monolingual and cross-lingual meta-embedding generation and evaluation framework.
+  label: GitHub Repository
+  url: https://github.com/ikergarcia1996/MetaVec
+
+- id: self-driving-car
+  title: Self Driving Car in Video Games
+  year: 2019
+  text: Supervised deep network that learns to drive in GTA V from human-labelled data.
+  label: GitHub Repository
+  url: https://github.com/ikergarcia1996/Self-Driving-Car-in-Video-Games

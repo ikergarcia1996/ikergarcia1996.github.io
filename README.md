@@ -4,22 +4,32 @@ Source for [ikergarcia1996.github.io](https://ikergarcia1996.github.io/), a Jeky
 
 ## Structure
 
-The site uses the original blue banner and page tabs. Every tab opens a complete page, with no hidden archives or extra expansion step.
+Every menu item opens a complete page. The home page previews each of them, newest blog post first, and the search in the header covers the whole site.
 
-- `index.md` — biography, profile, six featured models, background timeline, and contact
-- `_data/projects.json` — shared model descriptions and personal contributions
-- `_data/publications.json` — complete publication archive, with optional research summaries
-- `_data/writing.json` — shared articles, summaries, and verified publication dates (`YYYY-MM-DD`, or `YYYY-MM` when the source only gives a month)
-- `publications.md`, `software.md`, `experience.md`, `dissemination.md`, `blog.md` — full archives
-- `blog/` — posts hosted on this site, using `_layouts/post.html`; a post's `styles` and `scripts` front matter loads its own CSS and JS (e.g. `assets/css/post.css`, `assets/js/chunked-kl.js`). List each post in `_data/writing.json` with a site-relative URL. Adding `post-essay` to a post's `page_class` and loading `assets/css/post-essay.css` after `post.css` gives it the essay look: serif text on a white page, a contents list and notes in the margins, and numbered figures on gray panels.
+- `index.md` — biography, latest posts, six models, selected publications, and background timeline
+- `blog.md`, `publications.md`, `software.md`, `experience.md`, `dissemination.md` — the full pages; they only lay out what is in `_data/`
+- `_data/writing.json` — blog posts, summaries, and verified publication dates (`YYYY-MM-DD`, or `YYYY-MM` when the source only gives a month)
+- `_data/publications.json` — every publication, with optional research summaries; `selected: true` also shows it on the home page
+- `_data/projects.json` — models and personal contributions
+- `_data/tools.yml` — research software and personal projects
+- `_data/career.yml`, `_data/outreach.yml` — experience, education, awards, talks, and teaching
+- `_data/profiles.json` — profile links in the home page and the footer
+- `blog/` — posts hosted on this site, using `_layouts/post.html`; a post's `styles` and `scripts` front matter loads its own CSS and JS (e.g. `assets/css/post.css`, `assets/js/chunked-kl.js`). List each post in `_data/writing.json` with a site-relative URL. Adding `post-essay` to a post's `page_class` and loading `assets/css/post-essay.css` after `post.css` gives it the essay look: serif text on a white page, a contents list and notes in the margins, and numbered figures on tinted panels.
 - `_layouts/`, `_includes/` — shared layout and reusable content templates
-- `assets/css/main.css` — responsive layout and light/dark themes
-- `assets/js/main.js` — theme preference, pointer-reactive banner, and publication search
+- `_includes/figures/` — one drawing per blog post, used in every list of posts. Name it in the post's `figure` field in `_data/writing.json`. The drawings take their colors from CSS, so they follow the light and dark themes.
+- `search.json` — search index, generated from `_data/`
+- `assets/css/main.css` — colors, type, layout, and light/dark themes
+- `assets/js/main.js` — theme preference, site search, publication filter, and the bio slider
+- `images/portrait-*` — home page portrait, resized from `images/Iker-box.jpg`; `images/social-card.jpg` — image shown when the site is shared
 - `assets/Iker-Garcia-Ferrero-CV.pdf` — downloadable public CV
 - `Iker-Garcia-Ferrero/index.html` — redirects the old homepage URL to the current homepage
 - `Iker-Garcia-Ferrero/images/Iker.jpeg` — JPEG copy of `images/avatar.jpg` for old portrait links and image embeds (including the old double-slash URL)
 
-Publication search is optional JavaScript; the full archive, year links, and research summaries remain available without it. Dates are displayed only where known, with a year used when an exact date is unavailable.
+Search, the publication filter, and the bio slider are optional JavaScript: without it, the full biography, every publication, the year links, and the research summaries are still there.
+
+The bio slider compresses the text by dropping words, never by rewriting them. In `index.md`, `data-k` on a span is the highest slider level that keeps it, from 0 (only in the full text) to 4 (always shown).
+
+Colors come from the portrait: pale curtain blue, jacket navy, and the brass of the microphone as the only accent. The typefaces are Roboto Serif and Instrument Sans, loaded from Google Fonts. Dates are displayed only where known, with a year used when an exact date is unavailable.
 
 CSS and JavaScript URLs include the Jekyll build timestamp. Each deployment gets a new asset URL so a cached stylesheet or script from an earlier design cannot be reused with the new HTML.
 
@@ -35,7 +45,7 @@ docker run --rm -p 127.0.0.1:4000:4000 -e BUNDLE_PATH=/srv/jekyll/vendor/bundle 
 
 Open <http://localhost:4000/>. Dependencies in `vendor/` and generated files in `_site/` are ignored by Git.
 
-After building, validate internal links and anchors:
+After building, validate internal links, anchors, and the search index:
 
 ```bash
 python3 scripts/check_site.py
@@ -45,8 +55,8 @@ python3 scripts/check_site.py
 
 The public PDF is based on the supplied LaTeX CV, with email as its contact method, an updated role and publication list, and corrected layout spacing. The original CV repository is unchanged. Replace the public PDF when refreshing the CV; it is a static download.
 
-Add publications and articles to the data files in reverse chronological order. Set a publication's `summary` for an expandable research summary. All six models appear on the homepage; Models & Code also includes personal contributions and the complete software collection.
+Add publications and articles to the data files in reverse chronological order. Set a publication's `summary` for an expandable research summary. All six models appear on the home page; Models & code also includes personal contributions and the complete software collection.
 
 When replacing `images/avatar.jpg`, also update `Iker-Garcia-Ferrero/images/Iker.jpeg` so existing portrait links keep showing the same image. The legacy path serves an actual image so external image embeds continue to work.
 
-The AI4HF logo in `icons/ai4hf.svg` is the original vector logo from [AI4HF's website](https://www.ai4hf.com/).
+The AI4HF logo in `icons/ai4hf.svg` is the original vector logo from [AI4HF's website](https://www.ai4hf.com/). The `icons/*-mark.png` files are the symbols cropped from the full logos next to them, so that they stay readable at small sizes.

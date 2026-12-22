@@ -1,8 +1,14 @@
-<article class="publication"{% unless include.selected %} id="{{ include.publication.id }}" data-publication{% endunless %}>
-  <p class="publication-venue">{{ include.publication.venue | escape }}{% if include.publication.language == 'eu' %} · In Basque{% endif %}</p>
-  <h3>{% if include.publication.links.size > 0 %}<a href="{{ include.publication.links.first.url | escape }}">{{ include.publication.title | escape }}</a>{% else %}{{ include.publication.title | escape }}{% endif %}</h3>
-  {% if include.selected %}<p class="publication-summary">{{ include.publication.summary | escape }}</p>{% endif %}
-  <p class="authors">{{ include.publication.authors | escape | replace: 'Iker García-Ferrero', '<strong>Iker García-Ferrero</strong>' }}</p>
-  <div class="resource-links">{% for link in include.publication.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}</div>
-  {% unless include.selected %}{% if include.publication.summary %}<details class="research-summary"><summary>Research summary</summary><p>{{ include.publication.summary | escape }}</p></details>{% endif %}{% endunless %}
+{% comment %} One paper from _data/publications.json. Pass brief=true for the home page: summary shown, no anchor. {% endcomment %}
+{% assign paper = include.publication %}
+{% assign lead_author = paper.authors | slice: 0, 19 %}
+{% assign artifacts = false %}{% for link in paper.links %}{% if link.label == 'Code' or link.label == 'Model' or link.label == 'Models' or link.label == 'Dataset' %}{% assign artifacts = true %}{% endif %}{% endfor %}
+<article class="paper"{% unless include.brief %} id="{{ paper.id }}" data-publication{% if lead_author == 'Iker García-Ferrero' %} data-first-author{% endif %}{% if artifacts %} data-artifacts{% endif %}{% endunless %}>
+  <h3 class="entry-title">{% if paper.links.size > 0 %}<a href="{{ paper.links.first.url | escape }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+  <p class="authors">{{ paper.authors | escape | replace: 'Iker García-Ferrero', '<strong>Iker García-Ferrero</strong>' }}</p>
+  {% if include.brief %}<p class="entry-text">{{ paper.summary | escape }}</p>{% endif %}
+  <div class="paper-foot">
+    <p class="venue">{{ paper.venue | replace: ' · ', ' ' | escape }}{% if paper.language == 'eu' %} · In Basque{% endif %}</p>
+    {% if paper.links.size > 0 %}{% include links.html links=paper.links %}{% endif %}
+  </div>
+  {% unless include.brief %}{% if paper.summary %}<details class="research-summary"><summary>Research summary</summary><p>{{ paper.summary | escape }}</p></details>{% endif %}{% endunless %}
 </article>

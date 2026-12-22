@@ -1,0 +1,9 @@
+<dialog class="search" aria-label="Search this site" data-index="{{ '/search.json' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <form class="search-form" method="dialog">
+    <label class="visually-hidden" for="site-search">Search posts, papers, models, and career</label>
+    <input id="site-search" type="search" placeholder="Search posts, papers, models, career…" autocomplete="off" spellcheck="false" autofocus>
+    <button type="submit" value="close" formnovalidate>Close</button>
+  </form>
+  <p class="search-status" role="status" aria-live="polite"></p>
+  <div class="search-results"></div>
+</dialog>

@@ -1,0 +1,6 @@
+<svg class="fig-art" viewBox="0 0 480 300" aria-hidden="true" focusable="false">
+<rect class="f-soft" x="36" y="82" width="31.5" height="128" rx="3"/><rect class="f-soft" x="71.5" y="82" width="31.5" height="128" rx="3"/><rect class="f-soft" x="107" y="82" width="31.5" height="128" rx="3"/><rect class="f-soft" x="142.6" y="82" width="31.5" height="128" rx="3"/><rect class="f-line" x="213.6" y="82" width="31.5" height="128" rx="3"/><rect class="f-line" x="249.1" y="82" width="31.5" height="128" rx="3"/><rect class="f-line" x="284.6" y="82" width="31.5" height="128" rx="3"/><rect class="f-line" x="320.1" y="82" width="31.5" height="128" rx="3"/><rect class="f-line" x="355.7" y="82" width="31.5" height="128" rx="3"/><rect class="f-line" x="391.2" y="82" width="31.5" height="128" rx="3"/><rect class="f-line" x="426.7" y="82" width="17.3" height="128" rx="3"/>
+<rect class="f-ink" x="178.1" y="82" width="31.5" height="128" rx="3"/>
+<path class="f-hot-line" d="M36 62H193.8m-11-10 11 10-11 10"/>
+<text class="f-num" x="33" y="254">11.6× <tspan class="f-lab">less peak memory</tspan></text>
+</svg>

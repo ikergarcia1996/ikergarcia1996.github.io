@@ -9,7 +9,7 @@ layout: default
     <div class="post-byline">
       <img class="post-avatar" src="{{ '/images/avatar.jpg' | relative_url }}" alt="" width="40" height="40">
       <div>
-        <span class="post-author">{{ page.author_name | default: site.author.name }}</span>
+        <a class="post-author" href="{{ '/' | relative_url }}">{{ page.author_name | default: site.author.name }}</a>
         <span class="post-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>{% if page.reading_time %} · {{ page.reading_time }} read{% endif %}</span>
       </div>
     </div>
@@ -21,5 +21,15 @@ layout: default
     {{ content }}
   </div>
 </article>
+
+{% comment %} Three other posts, newest first {% endcomment %}
+<aside class="post-more" aria-labelledby="post-more-title">
+  <div class="post-more-head">
+    <h2 id="post-more-title">More from the blog</h2>
+    <a class="more" href="{{ '/blog.html' | relative_url }}">All {{ site.data.writing.size }} posts</a>
+  </div>
+  <div class="post-tiles">{% assign shown = 0 %}{% for post in site.data.writing %}{% if shown < 3 and post.links.first.url != page.url %}{% include writing.html post=post variant='tile' %}{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}</div>
+</aside>
+
 {% for script in page.scripts %}<script src="{% if script contains '://' %}{{ script }}{% else %}{{ script | relative_url }}?v={{ site.time | date: '%s' }}{% endif %}" defer></script>
 {% endfor %}

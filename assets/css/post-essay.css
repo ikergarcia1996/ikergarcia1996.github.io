@@ -3,23 +3,19 @@
    and load this sheet after post.css.
 
    A white reading surface, serif text, a contents list in the left margin,
-   notes in the right margin, and figures on quiet gray panels.
+   notes in the right margin, and figures on pale panels.
    =========================================================================== */
-
-body.post-essay { --bg: #ffffff; }
-[data-theme="dark"] body.post-essay { --bg: #0d1117; }
 
 .post-essay .post {
   --col: 41rem;
   --wide: 58rem;
-  --serif: "Iowan Old Style", "Iowan Old Style BT", "Palatino Linotype", Palatino,
-    "Book Antiqua", Georgia, serif;
+  --serif: var(--font-serif);
 
   /* Figures sit on a gray panel; raised pieces take the page color. */
-  --fig-panel: #f4f6f8;
+  --fig-panel: #f1f7fb;
   --fig-surface: #ffffff;
-  --fig-soft: #e8ecf1;
-  --fig-line: #dfe5eb;
+  --fig-soft: #e1eaf2;
+  --fig-line: #d8e3ec;
 
   /* Roles shared by every figure in the post. */
   --c-refuse: #e0602b;       /* refused, sensitive prompts */
@@ -36,10 +32,10 @@ body.post-essay { --bg: #ffffff; }
   --c-alt: #16996b;          /* second series when color means dataset */
 }
 [data-theme="dark"] .post-essay .post {
-  --fig-panel: #141a21;
-  --fig-surface: #0d1117;
-  --fig-soft: #212a35;
-  --fig-line: #263140;
+  --fig-panel: #121b31;
+  --fig-surface: #0a1020;
+  --fig-soft: #1f2b49;
+  --fig-line: #26345a;
 
   --c-refuse: #e8733f;
   --c-refuse-ink: #f0895a;
@@ -61,19 +57,33 @@ body.post-essay { --bg: #ffffff; }
   margin: 2.25rem auto 2.75rem;
   text-align: center;
 }
-.post-essay .main-content .post-eyebrow { margin-bottom: 1.1rem; font-size: .74rem; letter-spacing: .1em; }
-.post-essay .main-content .post-title {
+.post-essay .main-content .post-eyebrow { margin-bottom: 1rem; }
+
+/* Titles take the condensed cut of the serif, running text the wider one. */
+.post-essay .main-content .post-title,
+.post-essay .main-content .post-body h2,
+.post-essay .main-content .post-body h3,
+.post-essay .stat-value {
   font-family: var(--serif);
-  font-size: clamp(2rem, 4.8vw, 2.85rem);
-  font-weight: 600;
-  line-height: 1.14;
-  letter-spacing: -0.012em;
+  font-stretch: 76%;
+  font-weight: 480;
+  text-wrap: balance;
+}
+.post-essay .main-content .post-dek,
+.post-essay .main-content .post-body > p,
+.post-essay .post-body > ul > li,
+.post-essay .post-body > ol > li,
+.post-essay .post-body blockquote { font-stretch: 92%; }
+.post-essay .main-content .post-title {
+  font-size: clamp(2.15rem, 5vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.016em;
 }
 .post-essay .main-content .post-dek {
   max-width: 37rem;
   margin: 0 auto 1.6rem;
   font-family: var(--serif);
-  font-size: clamp(1.08rem, 2.2vw, 1.22rem);
+  font-size: clamp(1.05rem, 2.2vw, 1.17rem);
   line-height: 1.55;
   letter-spacing: 0;
 }
@@ -88,12 +98,12 @@ body.post-essay { --bg: #ffffff; }
 .post-essay .post-body > ul > li,
 .post-essay .post-body > ol > li {
   font-family: var(--serif);
-  font-size: 1.1rem;
-  line-height: 1.68;
+  font-size: 1.05rem;
+  line-height: 1.7;
   letter-spacing: 0;
 }
 .post-essay .main-content .post-body > p { margin-bottom: 1.4rem; }
-.post-essay .main-content .post-body > .lede { font-size: 1.1rem; }
+.post-essay .main-content .post-body > .lede { font-size: 1.05rem; }
 .post-essay .post-body > p a,
 .post-essay .post-body > ul a,
 .post-essay .post-body > ol a {
@@ -106,22 +116,16 @@ body.post-essay { --bg: #ffffff; }
 .post-essay .post-body > ul a:hover,
 .post-essay .post-body > ol a:hover { text-decoration-color: currentColor; }
 
-.post-essay .main-content .post-body h2,
-.post-essay .main-content .post-body h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-  letter-spacing: -0.008em;
-}
-.post-essay .main-content .post-body h2 { margin-top: 3.75rem; font-size: clamp(1.5rem, 3vw, 1.72rem); }
-.post-essay .main-content .post-body h3 { margin-top: 2.4rem; font-size: 1.24rem; }
+.post-essay .main-content .post-body h2 { margin-top: 3.75rem; font-size: clamp(1.65rem, 3.2vw, 1.95rem); letter-spacing: -0.012em; }
+.post-essay .main-content .post-body h3 { margin-top: 2.4rem; font-size: 1.36rem; letter-spacing: -0.008em; }
 .post-essay .post-body strong { font-weight: 600; }
 
 .post-essay .post-body blockquote {
   border-left: 2px solid var(--heading);
   font-family: var(--serif);
-  font-size: 1.24rem;
+  font-size: 1.18rem;
   font-style: italic;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 .post-essay .post-body pre { clear: both; border-radius: 10px; background: var(--fig-panel); }
 .post-essay .post-body pre .f { color: var(--c-answer-ink); }
@@ -129,10 +133,8 @@ body.post-essay { --bg: #ffffff; }
 
 .post-essay .stat-row { clear: both; margin: 2.4rem auto 2.6rem; }
 .post-essay .stat-value {
-  font-family: var(--serif);
-  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.85rem, 3.8vw, 2.5rem);
+  letter-spacing: -0.018em;
   white-space: nowrap;
 }
 @media (min-width: 44.01em) {
@@ -482,7 +484,7 @@ body.post-essay { --bg: #ffffff; }
   .post-essay .post-header { margin: 1.5rem auto 2rem; }
   .post-essay .main-content .post-body > p,
   .post-essay .post-body > ul > li,
-  .post-essay .post-body > ol > li { font-size: 1.05rem; }
+  .post-essay .post-body > ol > li { font-size: 1.03rem; }
   .chat-pair, .cases { grid-template-columns: 1fr; }
   /* One column: let each conversation take its own height. */
   .chat.is-enhanced .chat-case:not(.is-active) { display: none; }

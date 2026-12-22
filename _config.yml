@@ -26,20 +26,20 @@ social:
     - https://scholar.google.com/citations?user=yoOzj1MAAAAJ
     - https://orcid.org/0000-0001-9612-7134
 
-# Direct navigation to each complete page.
+# Direct navigation to each complete page. The site title links to the home page.
+# `short` is the label on phones, so that every page fits in the menu without scrolling.
 nav:
-  - title: About
-    url: /
+  - title: Blog
+    url: /blog.html
   - title: Publications
     url: /publications.html
-  - title: Models & Code
+  - title: Models & code
+    short: Models
     url: /software.html
   - title: Career
     url: /experience.html
   - title: Outreach
     url: /dissemination.html
-  - title: Blog
-    url: /blog.html
 
 plugins:
   - jekyll-seo-tag
@@ -49,7 +49,11 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /images/avatar.jpg
+      image:
+        path: /images/social-card.jpg
+        width: 1200
+        height: 630
+        alt: Iker García-Ferrero, Senior LLM Researcher at Multiverse Computing
 
 exclude:
   - README.md

@@ -1,0 +1,1 @@
+{% if include.post.date.size == 7 %}<time datetime="{{ include.post.date }}">{{ include.post.date | append: '-01' | date: '%b %Y' }}</time>{% elsif include.post.date %}<time datetime="{{ include.post.date }}">{{ include.post.date | date: '%b %-d, %Y' }}</time>{% elsif include.post.year %}<time datetime="{{ include.post.year }}">{{ include.post.year }}</time>{% endif %}

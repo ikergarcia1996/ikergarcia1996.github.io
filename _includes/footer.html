@@ -1,5 +1,25 @@
-<footer class="site-footer">
-  <div class="footer-inner">
-    <p class="footer-meta">© {{ 'now' | date: '%Y' }} Iker García-Ferrero<br>Donostia–San Sebastián</p>
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-inner">
+    <div class="footer-contact">
+      <h2>Let’s talk about models.</h2>
+      <p>For research conversations, collaborations, or questions about my work:</p>
+      <a class="footer-email" href="mailto:igarciaf896@gmail.com">igarciaf896@gmail.com</a>
+    </div>
+    <nav class="footer-list" aria-label="Pages">
+      <h3>This site</h3>
+      <ul>
+        <li><a href="{{ '/' | relative_url }}">Home</a></li>
+        {% for item in site.nav %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {% endfor %}<li><a href="{{ '/assets/Iker-Garcia-Ferrero-CV.pdf' | relative_url }}">CV (PDF)</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-list" aria-label="Profiles">
+      <h3>Elsewhere</h3>
+      <ul>
+        {% for profile in site.data.profiles %}<li><a href="{{ profile.url | escape }}">{{ profile.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <p class="footer-meta">© {{ 'now' | date: '%Y' }} Iker García-Ferrero · Donostia–San Sebastián</p>
   </div>
 </footer>

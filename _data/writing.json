@@ -1,6 +1,7 @@
 [
   {
     "title": "How to adapt Chinese LLMs to the European market",
+    "figure": "steering",
     "authors": "Iker García-Ferrero. Based on joint work with David Montero, Román Orús.",
     "summary": "Chinese open-weights models sit at the frontier of reasoning and multilingual performance, but ship with baked-in political filtering. Refusal steering removes unwanted censorship (or adds targeted guardrails) at inference time, with zero retraining and no new bias.",
     "links": [
@@ -30,6 +31,7 @@
   },
   {
     "title": "Automating the experiment cycle: inside our model factory",
+    "figure": "factory",
     "authors": "Diogo Andrade, Jose Luis Cantarero, Severino Da Dalt, Jezabel Garcia, Iker García-Ferrero, Ali Hashemi, Muhammad Ibrahim, Rakesh Nara, Mikail Okyay, Iñigo Pikabea, Bakbergen Ryskulov, Avyav Kumar Singh, Antonio Tiene.",
     "summary": "Inside Multiverse Computing's model factory: one system for data, training and evaluation, where every output carries a record of how it was made and coding agents run much of the routine experiment work.",
     "links": [
@@ -47,6 +49,7 @@
   },
   {
     "title": "Optimizing KL loss: how to fit long context distillation into your VRAM",
+    "figure": "chunks",
     "authors": "Iker García-Ferrero. Based on joint work with Bakbergen Ryskulov, David Montero, David Jansen, Ali Hashemi, Jezabel R. Garcia, Antonio Tiene, Román Orús.",
     "summary": "An interactive walkthrough of a KL loss kernel that computes exact distillation losses and gradients chunk by chunk, without storing the vocabulary-sized logits: 11.6× less memory and 3.3× faster at 256K tokens.",
     "links": [
@@ -68,6 +71,7 @@
   },
   {
     "title": "Safety for Whom? Refusing the Right Subset of a Topic, Not the Whole Topic",
+    "figure": "boundary",
     "authors": "Antonio Tiene, Alejo López-Ávila, Iker García-Ferrero.",
     "summary": "We study how to train LLMs to refuse harmful requests within a topic while still answering legitimate ones. Self-generated training data and harmful-benign prompt pairs help control that boundary, and evaluating both sides reveals the trade-off between safety and over-refusal.",
     "links": [
@@ -85,6 +89,7 @@
   },
   {
     "title": "Quantization-Aware Healing: a compressed, 4-bit model that outperforms its full-precision original",
+    "figure": "healing",
     "authors": "Antonio Tiene, Iker García-Ferrero, Ali Hashemi, Bakbergen Ryskulov.",
     "summary": "Recovering compressed, 4-bit LLMs by distilling directly from the original model. We examine accuracy, training stability, and the cost of recovery.",
     "links": [
@@ -98,6 +103,7 @@
   },
   {
     "title": "Making Knowledge Distillation Cheap Enough to Run at Scale",
+    "figure": "topk",
     "authors": "Antonio Tiene, Iker García-Ferrero, Ali Hashemi, Bakbergen Ryskulov.",
     "summary": "How offline teacher logits and a fused KL loss make distillation more efficient in memory and compute, with benchmarks and an open-source implementation.",
     "links": [
@@ -111,6 +117,7 @@
   },
   {
     "title": "Releasing Open Weights for FLUX.1 Krea",
+    "figure": "denoise",
     "authors": "Sangwu Lee, Titus Ebbecke, Erwann Millon, Will Beddow, Le Zhuo, Iker García-Ferrero, Liam Esparraguera, Mihai Petrescu, Gian Saß, Gabriel Menezes, Victor Perez",
     "summary": "The training process behind FLUX.1 Krea, an open image-generation model developed with Black Forest Labs, with a focus on aesthetics and photorealism.",
     "links": [
@@ -124,6 +131,7 @@
   },
   {
     "title": "GoLLIE: Guideline-following Large Language Model for Information Extraction",
+    "figure": "guidelines",
     "authors": "Oscar Sainz, Iker García-Ferrero, Rodrigo Agerri, Oier Lopez de Lacalle, German Rigau and Eneko Agirre",
     "summary": "We present GoLLIE, a Large Language Model trained to follow annotation guidelines. It outperforms previous approaches on zero-shot IE and supports schemas defined on the fly.",
     "links": [
@@ -136,6 +144,7 @@
   },
   {
     "title": "Did ChatGPT cheat on your test? (2023)",
+    "figure": "contamination",
     "authors": "Oscar Sainz, Jon Ander Campos, Iker García-Ferrero, Julen Etxaniz, Eneko Agirre",
     "summary": "We show popular benchmark datasets are already memorized by ChatGPT and that one can prompt ChatGPT to regenerate them.",
     "links": [

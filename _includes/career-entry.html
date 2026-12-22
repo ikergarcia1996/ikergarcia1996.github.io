@@ -1,0 +1,13 @@
+<article class="entry" id="{{ include.item.id }}">
+  <p class="when">{% if include.item.current %}<span class="now" aria-hidden="true"></span>{% endif %}{{ include.item.dates }}</p>
+  <div class="entry-body">
+    <img class="logo{% if include.item.logo_on_navy %} is-navy{% endif %}" src="{{ include.item.logo | relative_url }}" width="60" height="60" alt="" loading="lazy">
+    <div>
+      <h3 class="entry-title">{{ include.item.title }}</h3>
+      <p class="org">{{ include.item.organization }}{% if include.item.place %}<span> · {{ include.item.place }}</span>{% endif %}</p>
+      {% if include.item.points %}<ul>{% for point in include.item.points %}<li>{{ point | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>{% endif %}
+      {% if include.item.text %}<p class="entry-text">{{ include.item.text }}</p>{% endif %}
+      {% if include.item.link %}<p class="links"><a href="{{ include.item.link.url }}">{{ include.item.link.label }}</a></p>{% endif %}
+    </div>
+  </div>
+</article>

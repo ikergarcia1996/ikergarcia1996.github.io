@@ -4,10 +4,11 @@
   <body class="{% if page.home %}home-page{% endif %}{% if page.page_class %} {{ page.page_class }}{% endif %}">
     <a class="skip-link" href="#content">Skip to the content.</a>
     {% include header.html %}
-    <main id="content" class="main-content" role="main">
+    <main id="content" class="main-content">
       {{ content }}
     </main>
     {% include footer.html %}
+    {% include search.html %}
     <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   </body>
 </html>

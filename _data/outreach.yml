@@ -1,0 +1,40 @@
+# Teaching & outreach page.
+- id: medical-mt5-keynote
+  title: "Medical mT5: LLMs for the medical domain"
+  kind: Keynote · AI4HF consortium meeting
+  dates: "2024"
+  text: Invited talk at the Universitat de Barcelona on language models for the medical domain.
+  label: AI4HF project
+  url: https://www.ai4hf.com/
+  logo: "/icons/ai4hf.svg#svgView(viewBox(-4,-4,123,114))"
+  logo_alt: AI4HF
+
+- id: conda-workshop
+  title: Co-organizer · CONDA workshop
+  kind: ACL
+  dates: "2024"
+  text: Evaluation data has been compromised! A workshop on detecting, preventing, and addressing data contamination and fairly evaluating LLMs.
+  label: Workshop website
+  url: https://conda-workshop.github.io/
+  logo: https://avatars.githubusercontent.com/u/148342272?s=120
+  logo_alt: CONDA
+
+- id: hardware-360
+  title: Hardware 360º
+  kind: Science communication
+  dates: 2016–2023
+  text: "YouTube channel about computer hardware with 220k+ subscribers and ~260k monthly views: news, educational videos, and product analysis."
+  label: YouTube channel
+  url: https://www.youtube.com/@Hardware360grados/
+  logo: /icons/hardware360.jpeg
+  logo_alt: Hardware 360º
+
+- id: iltapp
+  title: Introduction to Language Technology Applications
+  kind: Instructor
+  dates: 2021 & 2022 editions
+  text: Teaching document classification, sequence labeling, embeddings, and pretrained language models, with applications in opinion mining, named entity recognition, fake news detection, and question answering.
+  label: ILTAPP course
+  url: http://www.ixa.eus/iltapp/
+  logo: /icons/hitz_zentroa_logo.jpeg
+  logo_alt: HiTZ · University of the Basque Country

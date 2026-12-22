@@ -1,0 +1,15 @@
+---
+layout: null
+---
+{%- comment -%} Search index: k = group, t = title, m = detail line, u = URL, x = extra words to match. {%- endcomment -%}
+[
+{% for item in site.nav %}{"k":"Pages","t":{{ item.title | jsonify }},"m":"","u":{{ item.url | relative_url | jsonify }},"x":""},
+{% endfor %}{"k":"Pages","t":"Curriculum vitae","m":"PDF","u":{{ '/assets/Iker-Garcia-Ferrero-CV.pdf' | relative_url | jsonify }},"x":"CV resume download"},
+{"k":"Pages","t":"Contact","m":"igarciaf896@gmail.com","u":"mailto:igarciaf896@gmail.com","x":"email mail get in touch"}
+{% for post in site.data.writing %}{% assign first_url = post.links.first.url %}{% unless first_url contains '://' %}{% assign first_url = first_url | relative_url %}{% endunless %}{% capture when %}{% include post-date.html post=post %}{% endcapture %}{% assign when = when | strip_html | strip %}{% capture detail %}{{ when }}{% unless when == '' %} · {% endunless %}{{ post.publisher }}{% endcapture %},{"k":"Blog","t":{{ post.title | jsonify }},"m":{{ detail | jsonify }},"u":{{ first_url | jsonify }},"x":{{ post.summary | append: ' ' | append: post.authors | jsonify }}}
+{% endfor %}{% for paper in site.data.publications %}{% capture target %}/publications.html#{{ paper.id }}{% endcapture %},{"k":"Publications","t":{{ paper.title | jsonify }},"m":{{ paper.venue | replace: ' · ', ' ' | jsonify }},"u":{{ target | relative_url | jsonify }},"x":{{ paper.authors | append: ' ' | append: paper.summary | jsonify }}}
+{% endfor %}{% for model in site.data.projects %}{% capture target %}/software.html#{{ model.id }}{% endcapture %}{% capture detail %}{{ model.organization }} · {{ model.year }}{% endcapture %},{"k":"Models","t":{{ model.title | jsonify }},"m":{{ detail | jsonify }},"u":{{ target | relative_url | jsonify }},"x":{{ model.description | append: ' ' | append: model.contribution | append: ' ' | append: model.category | jsonify }}}
+{% endfor %}{% for tool in site.data.tools %}{% capture target %}/software.html#{{ tool.id }}{% endcapture %},{"k":"Projects & tools","t":{{ tool.title | jsonify }},"m":{{ tool.year | append: '' | jsonify }},"u":{{ target | relative_url | jsonify }},"x":{{ tool.text | jsonify }}}
+{% endfor %}{% for group in site.data.career %}{% for item in group[1] %}{% capture target %}/experience.html#{{ item.id }}{% endcapture %}{% capture detail %}{{ item.organization }} · {{ item.dates }}{% endcapture %}{% capture words %}{{ group[0] }} {{ item.place }} {{ item.text }} {{ item.points | join: ' ' }}{% endcapture %},{"k":"Career","t":{{ item.title | jsonify }},"m":{{ detail | jsonify }},"u":{{ target | relative_url | jsonify }},"x":{{ words | jsonify }}}
+{% endfor %}{% endfor %}{% for item in site.data.outreach %}{% capture target %}/dissemination.html#{{ item.id }}{% endcapture %}{% capture detail %}{{ item.kind }} · {{ item.dates }}{% endcapture %},{"k":"Outreach","t":{{ item.title | jsonify }},"m":{{ detail | jsonify }},"u":{{ target | relative_url | jsonify }},"x":{{ item.text | jsonify }}}
+{% endfor %}]

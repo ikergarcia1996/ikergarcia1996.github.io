@@ -1,0 +1,1 @@
+<p class="links">{% for link in include.links %}<a href="{% if link.url contains '://' %}{{ link.url | escape }}{% else %}{{ link.url | relative_url | escape }}{% endif %}">{% if link.label == 'Blog Post' and include.article %}Read article{% else %}{{ link.label | escape }}{% endif %}</a>{% endfor %}</p>

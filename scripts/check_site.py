@@ -1,4 +1,5 @@
-"""Check generated local links and anchor targets after a Jekyll build."""
+"""Check generated local links, anchor targets, and the search index after a Jekyll build."""
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
@@ -10,7 +11,10 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
         self.links, self.ids, self.duplicates = [], set(), []
-        self.feed(path.read_text())
+        if path.suffix == '.html':
+            self.feed(path.read_text())
+        else:
+            self.links = [entry['u'] for entry in json.loads(path.read_text())]
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         if 'id' in attrs:
@@ -24,6 +28,7 @@ class Page(HTMLParser):
 pages = {path: Page(path) for path in ROOT.rglob('*.html')}
 errors = []
 assert pages, 'Build the site before checking it.'
+pages[ROOT / 'search.json'] = Page(ROOT / 'search.json')
 for path, page in pages.items():
     relative = path.relative_to(ROOT).as_posix()
     errors.extend(f'{relative}: duplicate id {value}' for value in page.duplicates)
@@ -40,4 +45,4 @@ for path, page in pages.items():
             errors.append(f'{relative}: missing anchor {link}')
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'PASS: internal links, assets, anchor targets, and unique IDs on {len(pages)} pages')
+print(f'PASS: internal links, assets, anchor targets, unique IDs, and search index on {len(pages) - 1} pages')
