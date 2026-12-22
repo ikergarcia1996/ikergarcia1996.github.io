@@ -22,6 +22,7 @@ Every menu item opens a complete page. The home page previews each of them, newe
 - `assets/js/main.js` — theme preference, site search, publication filter, and the bio slider
 - `assets/fonts/` — the site's own copies of its typefaces, with their licences
 - `assets/katex-0.16.11/` — [KaTeX](https://katex.org/), which sets the formulas: files from the `dist` folder of its npm package, unchanged, with only the WOFF2 fonts
+- `icons/small/` — the logos at the size the pages need; `icons/` has the files they were made from, and the SVG logos, which are used as they are
 - `images/portrait-*` — home page portrait, resized from `images/Iker-box.jpg`; `images/social-card.jpg` — image shown when the site is shared
 - `assets/Iker-Garcia-Ferrero-CV.pdf` — downloadable public CV
 - `Iker-Garcia-Ferrero/index.html` — redirects the old homepage URL to the current homepage
@@ -66,6 +67,12 @@ The public PDF is based on the supplied LaTeX CV, with email as its contact meth
 
 Add publications and articles to the data files in reverse chronological order. Set a publication's `summary` for an expandable research summary. All six models appear on the home page; Models & code also includes personal contributions and the complete software collection.
 
-When replacing `images/avatar.jpg`, also update `Iker-Garcia-Ferrero/images/Iker.jpeg` so existing portrait links keep showing the same image. The legacy path serves an actual image so external image embeds continue to work.
+When replacing `images/avatar.jpg`, also update `images/avatar-120.webp`, the small copy shown in blog posts, and `Iker-Garcia-Ferrero/images/Iker.jpeg` so existing portrait links keep showing the same image. The legacy path serves an actual image so external image embeds continue to work.
 
-The AI4HF logo in `icons/ai4hf.svg` is the original vector logo from [AI4HF's website](https://www.ai4hf.com/). The `icons/*-mark.png` files are the symbols cropped from the full logos next to them, so that they stay readable at small sizes. `icons/gollie.webp` is a smaller copy of the logo in the [GoLLIE repository](https://github.com/hitz-zentroa/GoLLIE), and `icons/conda.png` is the picture of the workshop's GitHub account.
+The pages show logos at 35 to 48 pixels, so `icons/small/` holds WebP copies of at most 144 pixels, enough for the sharpest phone screens. To add a logo, put the original in `icons/` and make its copy with [Pillow](https://python-pillow.org/):
+
+```bash
+python3 -c "from PIL import Image; i = Image.open('icons/Krea.png').convert('RGBA'); i.thumbnail((144, 144)); i.save('icons/small/Krea.webp', quality=90)"
+```
+
+The AI4HF logo in `icons/ai4hf.svg` is the original vector logo from [AI4HF's website](https://www.ai4hf.com/). The `icons/*-mark.png` files are the symbols cropped from the full logos next to them, so that they stay readable at small sizes. `icons/small/gollie.webp` is made from the logo in the [GoLLIE repository](https://github.com/hitz-zentroa/GoLLIE), and `icons/small/conda.webp` from the picture of the workshop's GitHub account.

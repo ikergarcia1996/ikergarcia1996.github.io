@@ -7,7 +7,7 @@ layout: default
     <h1 class="post-title">{{ page.title }}</h1>
     {% if page.dek %}<p class="post-dek">{{ page.dek }}</p>{% endif %}
     <div class="post-byline">
-      <img class="post-avatar" src="{{ '/images/avatar.jpg' | relative_url }}" alt="" width="40" height="40">
+      <img class="post-avatar" src="{{ '/images/avatar-120.webp' | relative_url }}" alt="" width="40" height="40">
       <div>
         <a class="post-author" href="{{ '/' | relative_url }}">{{ page.author_name | default: site.author.name }}</a>
         <span class="post-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>{% if page.reading_time %} · {{ page.reading_time }} read{% endif %}</span>

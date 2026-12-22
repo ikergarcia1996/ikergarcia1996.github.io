@@ -16,7 +16,7 @@
   text: Evaluation data has been compromised! A workshop on detecting, preventing, and addressing data contamination and fairly evaluating LLMs.
   label: Workshop website
   url: https://conda-workshop.github.io/
-  logo: /icons/conda.png
+  logo: /icons/small/conda.webp
   logo_alt: CONDA
 
 - id: hardware-360
@@ -26,7 +26,7 @@
   text: "YouTube channel about computer hardware with 220k+ subscribers and ~260k monthly views: news, educational videos, and product analysis."
   label: YouTube channel
   url: https://www.youtube.com/@Hardware360grados/
-  logo: /icons/hardware360.jpeg
+  logo: /icons/small/hardware360.webp
   logo_alt: Hardware 360º
 
 - id: iltapp
@@ -36,5 +36,5 @@
   text: Teaching document classification, sequence labeling, embeddings, and pretrained language models, with applications in opinion mining, named entity recognition, fake news detection, and question answering.
   label: ILTAPP course
   url: http://www.ixa.eus/iltapp/
-  logo: /icons/hitz_zentroa_logo.jpeg
+  logo: /icons/small/hitz_zentroa_logo.webp
   logo_alt: HiTZ · University of the Basque Country
