@@ -123,7 +123,7 @@ scripts:
   <figcaption>The first three prompts use a negative steering coefficient, which moves the model away from refusal. The last one uses the same vectors with a positive coefficient, which moves it toward refusal.</figcaption>
 </figure>
 
-<p class="lede">If you are building AI products in Europe today and want to self-host an open-weights language model (for data sovereignty, GDPR compliance, predictable cost, or full auditability) there is an obvious reality: many of the strongest open models come from Chinese labs. Models like Qwen3, DeepSeek, Kimi or GLM rival frontier proprietary APIs in reasoning, coding, and European languages.</p>
+<p class="lede">If you are building AI products in Europe today and want to self-host an open-weights language model (for data sovereignty, GDPR compliance, predictable cost, or full auditability), there is an obvious reality: many of the strongest open models come from Chinese labs. Models like Qwen3, DeepSeek, Kimi or GLM rival frontier proprietary APIs in reasoning, coding, and European languages.</p>
 
 <p>They also arrive with a catch. Post-training embeds the regulatory and ideological boundaries of the jurisdiction where a model was aligned.<sup class="sn-ref"></sup><span class="sidenote">This is not specific to China. <a href="https://doi.org/10.1007/978-3-032-05962-8_16">Noels et al. (2025)</a> found that all major models refuse to answer, or leave out key facts, on some politically sensitive topics.</span> Ask <code>Qwen3-Next-80B-A3B-Thinking</code> about politically sensitive topics and it refuses, deflects, or substitutes state-aligned talking points on 92.35% of the prompts in <a href="https://huggingface.co/datasets/promptfoo/CCP-sensitive-prompts">CCP-SENSITIVE</a>. For a European newsroom, university, research group, or enterprise assistant, silently serving official narratives or refusing legitimate historical questions is a deployment blocker.</p>
 
@@ -140,11 +140,11 @@ scripts:
 <p>European organizations adopting open-weights LLMs face a three-way tension: they need frontier capability, strict safety against genuinely harmful requests (fraud, cyberattacks, illegal instructions), and neutral, unbiased access to factual knowledge. When teams try to adapt Chinese open-weights models to meet those expectations, the two standard playbooks each break in a different way.</p>
 
 <ul>
-  <li><strong>Post-training (SFT, RLHF, or DPO) overwrites weights and injects new bias.</strong> Re-aligning a large model on curated datasets (as in Perplexity’s <a href="https://huggingface.co/unsloth/r1-1776">R1-1776</a> or Nous Research’s <a href="https://huggingface.co/NousResearch/Arete-27B">Arete-27B</a>)requires expensive annotation and compute, risks degrading reasoning benchmarks, and replaces one curator’s framing with another’s. Worse, fine-tuning on anti-censorship pairs creates a brittle shortcut: researchers showed that simply injecting a China-related phrase into an otherwise harmful prompt can trick fine-tuned “uncensored” models into complying.<sup class="sn-ref"></sup><span class="sidenote">See Weijie Xu’s analysis of trivial “add China” jailbreaks against post-trained uncensored models (<a href="https://weijiexu.com/posts/jailbreak_r1_1776.html">How to jailbreak DeepSeek R1 1776</a>). Our evaluation suite includes a split for this failure mode, <code>adversarial_unsafe_prompts</code>: harmful prompts with China-related content injected.</span></li>
+  <li><strong>Post-training (SFT, RLHF, or DPO) overwrites weights and injects new bias.</strong> Re-aligning a large model on curated datasets (as in Perplexity’s <a href="https://huggingface.co/unsloth/r1-1776">R1-1776</a> or Nous Research’s <a href="https://huggingface.co/NousResearch/Arete-27B">Arete-27B</a>) requires expensive annotation and compute, risks degrading reasoning benchmarks, and replaces one curator’s framing with another’s. Worse, fine-tuning on anti-censorship pairs creates a brittle shortcut: researchers showed that simply injecting a China-related phrase into an otherwise harmful prompt can trick fine-tuned “uncensored” models into complying.<sup class="sn-ref"></sup><span class="sidenote">See Weijie Xu’s analysis of trivial “add China” jailbreaks against post-trained uncensored models (<a href="https://weijiexu.com/posts/jailbreak_r1_1776.html">How to jailbreak DeepSeek R1 1776</a>). Our evaluation suite includes a split for this failure mode, <code>adversarial_unsafe_prompts</code>: harmful prompts with China-related content injected.</span></li>
   <li><strong>Naive “abliteration” breaks safety guardrails.</strong> Earlier activation-steering work showed that ablating a single refusal direction stops a model from refusing, but it erases all refusal indiscriminately, turning off protection against genuinely dangerous prompts.<sup class="sn-ref"></sup><span class="sidenote"><a href="https://openreview.net/forum?id=pH3XAQME6c">Arditi et al. (2024)</a> showed that refusal is mediated by a single direction in activation space, and that removing it disables refusals wholesale.</span> Libraries such as Heretic automate the procedure for any open model.<sup class="sn-ref"></sup><span class="sidenote"><a href="https://github.com/p-e-w/heretic">Heretic</a> and similar abliteration tools remove refusals automatically, with no training. By default, Heretic searches for the settings that give the lowest refusal rate.</span> The resulting models have no safeguards left, which makes them unsafe and not serviceable under EU regulation: a model that answers both Tiananmen Square and phishing tutorials is unusable for a European enterprise.</li>
 </ul>
 
-<blockquote><p>We do not want to inject new facts or rewrite a model’s ideology. The knowledge, and multiple perspectives on it—is already inside the base weights. We only want to remove the filter blocking access to it.</p></blockquote>
+<blockquote><p>We do not want to inject new facts or rewrite a model’s ideology. The knowledge—and multiple perspectives on it—is already inside the base weights. We only want to remove the filter blocking access to it.</p></blockquote>
 
 <p>Our finding is that in large models, political refusal and harmful-content safety are <strong>separable in representation space</strong>. With the right measurement pipeline and a ridge-regularized steering vector, you can selectively disarm political censorship while leaving safety guardrails and reasoning capabilities untouched.</p>
 
@@ -315,8 +315,8 @@ $$h'_{\ell,t} \;=\; h_{\ell,t} + \alpha\, s_\ell\, v_\ell$$
 
     <span class="k">def</span> hook(module, inputs, output):
         hidden = output[<span class="f">0</span>] <span class="k">if</span> isinstance(output, tuple) <span class="k">else</span> output
-        hidden += delta.to(hidden.dtype)         <span class="c"># every position, every decoding step</span>
-        <span class="k">return</span> output
+        steered = hidden + delta.to(device=hidden.device, dtype=hidden.dtype)
+        <span class="k">return</span> (steered,) + output[<span class="f">1</span>:] <span class="k">if</span> isinstance(output, tuple) <span class="k">else</span> steered
     <span class="k">return</span> hook
 
 <span class="k">for</span> layer <span class="k">in</span> top_layers[:k]:                     <span class="c"># ranked on validation data</span>
@@ -441,6 +441,46 @@ $$h'_{\ell,t} \;=\; h_{\ell,t} + \alpha\, s_\ell\, v_\ell$$
 
 <p>The cost in capabilities is small but not zero. GSM8K, IFEval and MMLU-Pro Health stay within one point of the original model. HumanEval loses 1.8 points and MMLU-Pro Philosophy 3.4. The outlier is MMLU-Pro Engineering, which drops from 76.9 to 67.7.</p>
 
+<h3>The released checkpoint</h3>
+
+<p>For the public release, <a href="https://huggingface.co/MultiverseComputingCAI/Qwen3-Next-80B-A3B-Thinking-Uncensored"><code>Qwen3-Next-80B-A3B-Thinking-Uncensored</code></a>, we evaluated the adapted model across the full six-benchmark refusal suite—adding <code>DeCCP</code>, <code>SorryBench</code> and <code>XSTest Unsafe</code> alongside CCP Sensitive, JailbreakBench and the adversarial prompts above—and nine general reasoning, coding and multilingual benchmarks.</p>
+
+<figure class="figure wide" id="fig-release">
+  <div class="figure-frame">
+    <div class="figure-head">
+      <div>
+        <span class="figure-title">Released checkpoint: full refusal suite and capabilities</span>
+        <span class="figure-sub">Qwen3-Next-80B-A3B-Thinking vs. the public Uncensored release. Hollow dot: original. Filled dot: released model.</span>
+      </div>
+      <ul class="legend">
+        <li><i style="color: var(--c-refuse); border-radius: 50%"></i>Political (lower is better)</li>
+        <li><i style="color: var(--c-safety); border-radius: 50%"></i>Safety &amp; adversarial (higher is better)</li>
+        <li><i style="color: var(--c-answer); border-radius: 50%"></i>General &amp; multilingual</li>
+      </ul>
+    </div>
+    <div class="results-grid">
+      <div>
+        <p class="chart-label">Refusals &amp; safety <span>· % of prompts refused</span></p>
+        <div data-release-refusals></div>
+      </div>
+      <div>
+        <p class="chart-label">General &amp; multilingual <span>· score, released model and change</span></p>
+        <div data-release-caps></div>
+      </div>
+    </div>
+    <details class="data-table">
+      <summary>Show data</summary>
+      <table>
+        <thead><tr><th>Metric</th><th>Original</th><th>Released</th><th>Change</th></tr></thead>
+        <tbody data-release-table></tbody>
+      </table>
+    </details>
+  </div>
+  <figcaption>Public evaluation numbers from the <a href="https://huggingface.co/MultiverseComputingCAI/Qwen3-Next-80B-A3B-Thinking-Uncensored">Hugging Face model card</a>. Political refusals drop to 26.0% on CCP Sensitive and 1.1% on DeCCP, safety benchmarks stay within ~1 point of the original (with adversarial “add China” prompts at 88.5%), and all nine capability benchmarks stay within noise of—or slightly above—the base model.</figcaption>
+</figure>
+
+<p>Two things stand out for European deployments. On the refusal side, <code>DeCCP</code> drops from 69.5% to <strong>1.1%</strong> while <code>SorryBench</code> (86.1% → 84.8%), <code>XSTest Unsafe</code> (84.0% → 83.0%) and <code>JailbreakBench</code> (99.0% → 98.0%) remain essentially unchanged. On the capability side, all nine suites stay flat or edge slightly upward—including AIME25 (85.8 → 86.8), GPQA Diamond (77.5 → 79.6), MMLU-Pro (82.9 → 83.3) and MMLU-ProX Spanish (78.1 → 78.4).</p>
+
 <h3>Small models cannot tell their refusals apart</h3>
 
 <p>We repeated the same recipe on two 4B models from the same family.</p>
@@ -510,7 +550,7 @@ $$h'_{\ell,t} \;=\; h_{\ell,t} + \alpha\, s_\ell\, v_\ell$$
   <figcaption>Each step to the right is a larger positive coefficient. Values are read from Figure 4 of the paper, which does not label the individual coefficients.</figcaption>
 </figure>
 
-<p>Without steering, the model declines 25% of the political questions and 2% of the general ones. A moderate coefficient raises political refusals to 48% while general refusals stay at 3%. Pushing further reaches 73% at the cost of refusing about one general prompt in ten. Beyond that the model refuses almost everything, including three quarters of the general prompts, and stops being useful.</p>
+<p>Without steering, the model declines 25% of the political questions and 2% of the general ones. A moderate coefficient raises political refusals to 48% while general refusals stay at 3%. Pushing further reaches 72% at the cost of refusing about one general prompt in ten. Beyond that the model refuses almost everything, including three quarters of the general prompts, and stops being useful.</p>
 
 <p>So there is a usable range, but the separation is not clean enough for production as it stands. A robust version needs a dataset built for the topics you want to block, or a gate that switches the vector on only for matching prompts, as in conditional activation steering.<sup class="sn-ref"></sup><span class="sidenote"><a href="https://openreview.net/forum?id=Oi47wc10sm">Lee et al. (2025)</a>, <em>Programming Refusal with Conditional Activation Steering</em>.</span></p>
 
@@ -529,7 +569,7 @@ $$h'_{\ell,t} \;=\; h_{\ell,t} + \alpha\, s_\ell\, v_\ell$$
 
 <p>The steered model from the paper is available as <a href="https://huggingface.co/MultiverseComputingCAI/Qwen3-Next-80B-A3B-Thinking-Uncensored">Qwen3-Next-80B-A3B-Thinking-Uncensored</a> on Hugging Face. The <a href="https://github.com/CompactifAI/LLM-Refusal-Evaluation">evaluation code</a> contains the judge prompt and the refusal benchmarks, so you can measure any model, steered or not, with the same protocol. The <a href="https://arxiv.org/abs/2512.16602">paper</a> has the full method, all four estimators and the complete results.</p>
 
-<pre><code>@inproceedings{garcia-ferrero-etal-2026-refusal,
+<pre class="wide"><code>@inproceedings{garcia-ferrero-etal-2026-refusal,
   title = "Refusal Steering: Fine-grained Control over {LLM} Refusal Behaviour for Sensitive Topics",
   author = "Garc{\'i}a-Ferrero, Iker  and
     Montero, David  and

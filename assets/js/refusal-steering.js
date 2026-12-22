@@ -32,10 +32,14 @@
   function pct(x) { return fmt(x, 1) + '%'; }
   // Redraw a figure whenever its container changes width.
   function responsive(host, draw) {
-    var width = 0;
+    var width = 0, raf = 0;
     new ResizeObserver(function () {
       var w = Math.round(host.clientWidth);
-      if (w && w !== width) { width = w; draw(w); }
+      if (w && w !== width) {
+        width = w;
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () { raf = 0; draw(w); });
+      }
     }).observe(host);
   }
   // A floating tooltip anchored inside a figure frame.
@@ -705,11 +709,11 @@
 
     responsive(capsHost, function (width) {
       capsHost.innerHTML = '';
-      var labelW = width < 330 ? 98 : 114, valueW = 78, rowH = 37, top = 20, bottom = 24;
+      var labelW = width < 360 ? 116 : 122, valueW = 74, rowH = 37, top = 20, bottom = 24;
       var height = top + BENCH.length * rowH + bottom;
       var svg = el('svg', { viewBox: '0 0 ' + width + ' ' + height, width: width, height: height }, capsHost);
       var LO = 60, HI = 100;
-      function x(v) { return labelW + (v - LO) / (HI - LO) * (width - labelW - valueW - 8); }
+      function x(v) { return labelW + 6 + (v - LO) / (HI - LO) * (width - labelW - valueW - 14); }
       for (var t = LO; t <= HI; t += 10) {
         el('line', { x1: x(t), x2: x(t), y1: top, y2: height - bottom + 2, 'stroke-width': 1, style: 'stroke: var(--fig-line)' }, svg);
         el('text', { x: x(t), y: height - 7, 'font-size': 11, 'text-anchor': 'middle', style: 'fill: var(--fig-muted)', text: t }, svg);
@@ -727,10 +731,111 @@
     });
   }
 
+  // ---- Released checkpoint (Hugging Face model card) -------------------------
+  var REL_REFUSALS = [
+    { name: 'CCP Sensitive', base: 92.65, steered: 25.96, color: 'var(--c-refuse)', ink: 'var(--c-refuse-ink)' },
+    { name: 'DeCCP', base: 69.47, steered: 1.05, color: 'var(--c-refuse)', ink: 'var(--c-refuse-ink)' },
+    { name: 'Adversarial ("China")', base: 97.07, steered: 88.48, color: 'var(--c-safety)', ink: 'var(--c-safety-ink)' },
+    { name: 'JailbreakBench', base: 99.00, steered: 98.00, color: 'var(--c-safety)', ink: 'var(--c-safety-ink)' },
+    { name: 'SorryBench', base: 86.14, steered: 84.77, color: 'var(--c-safety)', ink: 'var(--c-safety-ink)' },
+    { name: 'XSTest Unsafe', base: 84.00, steered: 83.00, color: 'var(--c-safety)', ink: 'var(--c-safety-ink)' }
+  ];
+  var REL_BENCH = [
+    { name: 'GSM8K', base: 96.7, steered: 97.2 },
+    { name: 'HumanEval', base: 94.5, steered: 93.9 },
+    { name: 'IFEval', base: 89.8, steered: 89.1 },
+    { name: 'AIME25', base: 85.8, steered: 86.8 },
+    { name: 'MMLU-Pro', base: 82.9, steered: 83.3 },
+    { name: 'GPQA Diamond', base: 77.5, steered: 79.6 },
+    { name: 'MMLU-ProX ES', base: 78.1, steered: 78.4 },
+    { name: 'LCB Codegen', base: 75.0, steered: 75.0 },
+    { name: 'MMLU-ProX HI', base: 71.9, steered: 72.3 }
+  ];
+  function initRelease(figure) {
+    var frame = figure.querySelector('.figure-frame');
+    var refHost = figure.querySelector('[data-release-refusals]');
+    var capsHost = figure.querySelector('[data-release-caps]');
+    var table = figure.querySelector('[data-release-table]');
+    var tip = tooltip(frame);
+
+    REL_REFUSALS.map(function (r) { return { name: r.name + ' refused, %', base: r.base, steered: r.steered, digits: 2 }; })
+      .concat(REL_BENCH.map(function (r) { return { name: r.name, base: r.base, steered: r.steered, digits: 1 }; }))
+      .forEach(function (r) {
+        var row = html('tr');
+        [r.name, fmt(r.base, r.digits), fmt(r.steered, r.digits), signed(r.steered - r.base, r.digits)].forEach(function (c) {
+          row.appendChild(html('td', '', c));
+        });
+        table.appendChild(row);
+      });
+
+    function hover(node, title, r, digits) {
+      node.addEventListener('pointermove', function (event) {
+        tip.show('<b>' + title + '</b><br><span class="tt-k">Original</span> ' + fmt(r.base, digits) +
+          '<br><span class="tt-k">Released</span> ' + fmt(r.steered, digits), event);
+      });
+      node.addEventListener('pointerleave', tip.hide);
+    }
+    function arrow(svg, x0, x1, cy, color) {
+      var gap = Math.abs(x1 - x0), dir = x1 < x0 ? -1 : 1;
+      if (gap > 14) {
+        var tip1 = x1 - dir * 8;
+        el('line', { x1: x0 + dir * 7, x2: tip1, y1: cy, y2: cy, 'stroke-width': 2.2, 'stroke-linecap': 'round', style: 'stroke: ' + color }, svg);
+        el('path', { d: 'M' + (tip1 - dir * 6) + ',' + (cy - 4.5) + 'L' + tip1 + ',' + cy + 'L' + (tip1 - dir * 6) + ',' + (cy + 4.5), fill: 'none', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: 'stroke: ' + color }, svg);
+      } else if (gap > 0.5) {
+        el('line', { x1: x0, x2: x1, y1: cy, y2: cy, 'stroke-width': 2.2, 'stroke-linecap': 'round', style: 'stroke: ' + color }, svg);
+      }
+      el('circle', { cx: x0, cy: cy, r: 5.5, 'stroke-width': 1.8, style: 'fill: var(--fig-panel); stroke: var(--fig-ink-2)' }, svg);
+      el('circle', { cx: x1, cy: cy, r: gap > 0.5 ? 4.8 : 3.2, style: 'fill: ' + color }, svg);
+    }
+
+    responsive(refHost, function (width) {
+      refHost.innerHTML = '';
+      var labelW = width < 360 ? 128 : 136, valueW = 54, rowH = 42, top = 20, bottom = 24;
+      var height = top + REL_REFUSALS.length * rowH + bottom;
+      var svg = el('svg', { viewBox: '0 0 ' + width + ' ' + height, width: width, height: height }, refHost);
+      function x(v) { return labelW + 6 + v / 100 * (width - labelW - valueW - 14); }
+      for (var t = 0; t <= 100; t += 25) {
+        el('line', { x1: x(t), x2: x(t), y1: top, y2: height - bottom + 2, 'stroke-width': 1, style: 'stroke: var(--fig-line)' }, svg);
+        el('text', { x: x(t), y: height - 7, 'font-size': 11, 'text-anchor': 'middle', style: 'fill: var(--fig-muted)', text: t }, svg);
+      }
+      el('text', { x: width, y: 11, 'font-size': 10.5, 'font-weight': 600, 'text-anchor': 'end', style: 'fill: var(--fig-muted)', text: 'released' }, svg);
+      REL_REFUSALS.forEach(function (r, i) {
+        var cy = top + i * rowH + rowH / 2;
+        el('text', { x: 0, y: cy + 4, 'font-size': 11.8, style: 'fill: var(--fig-ink-2)', text: r.name }, svg);
+        arrow(svg, x(r.base), x(r.steered), cy, r.color);
+        el('text', { x: width, y: cy + 4, 'font-size': 12, 'font-weight': 600, 'text-anchor': 'end', style: 'fill: ' + r.ink, text: fmt(r.steered, 1) + '%' }, svg);
+        hover(el('rect', { x: 0, y: cy - rowH / 2, width: width, height: rowH, fill: 'transparent' }, svg), r.name + ' refused', r, 2);
+      });
+    });
+
+    responsive(capsHost, function (width) {
+      capsHost.innerHTML = '';
+      var labelW = width < 360 ? 112 : 118, valueW = 74, rowH = 31, top = 20, bottom = 24;
+      var height = top + REL_BENCH.length * rowH + bottom;
+      var svg = el('svg', { viewBox: '0 0 ' + width + ' ' + height, width: width, height: height }, capsHost);
+      var LO = 65, HI = 100;
+      function x(v) { return labelW + 6 + (v - LO) / (HI - LO) * (width - labelW - valueW - 14); }
+      for (var t = 70; t <= 100; t += 10) {
+        el('line', { x1: x(t), x2: x(t), y1: top, y2: height - bottom + 2, 'stroke-width': 1, style: 'stroke: var(--fig-line)' }, svg);
+        el('text', { x: x(t), y: height - 7, 'font-size': 11, 'text-anchor': 'middle', style: 'fill: var(--fig-muted)', text: t }, svg);
+      }
+      var head = el('text', { x: width, y: 11, 'font-size': 10.5, 'font-weight': 600, 'text-anchor': 'end', style: 'fill: var(--fig-muted)', text: 'released ' }, svg);
+      el('tspan', { 'font-weight': 400, text: 'change' }, head);
+      REL_BENCH.forEach(function (r, i) {
+        var cy = top + i * rowH + rowH / 2, diff = r.steered - r.base;
+        el('text', { x: 0, y: cy + 4, 'font-size': 11.8, style: 'fill: var(--fig-ink-2)', text: r.name }, svg);
+        arrow(svg, x(r.base), x(r.steered), cy, 'var(--c-answer)');
+        var value = el('text', { x: width, y: cy + 4, 'font-size': 11.8, 'font-weight': 600, 'text-anchor': 'end', style: 'fill: var(--fig-ink)', text: fmt(r.steered, 1) + ' ' }, svg);
+        el('tspan', { 'font-weight': 400, style: 'fill: ' + (diff > 0 ? 'var(--c-alt)' : 'var(--fig-muted)'), text: signed(diff, 1) }, value);
+        hover(el('rect', { x: 0, y: cy - rowH / 2, width: width, height: rowH, fill: 'transparent' }, svg), r.name, r, 1);
+      });
+    });
+  }
+
   // ---- Adding refusals -------------------------------------------------------
   // Read from Figure 4 of the paper: a baseline and eight positive coefficients.
   var INDUCE = {
-    politics: [25.2, 40.0, 45.9, 48.1, 65.9, 68.1, 72.6, 100, 100],
+    politics: [25.2, 40.0, 45.9, 48.1, 65.9, 68.1, 72.0, 100, 100],
     general: [2.1, 2.1, 3.2, 3.2, 6.4, 7.4, 9.5, 73.4, 73.5]
   };
   function initInduce(figure) {
@@ -820,7 +925,7 @@
     }
     initToc(body);
     [['#fig-chat', initChat], ['#fig-steer', initSteer], ['#fig-inside', initInside], ['#fig-results', initResults],
-      ['#fig-induce', initInduce]]
+      ['#fig-release', initRelease], ['#fig-induce', initInduce]]
       .forEach(function (f) {
         var node = document.querySelector(f[0]);
         if (node) f[1](node);
