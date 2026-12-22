@@ -45,7 +45,7 @@
     "organization": "HiTZ",
     "category": "Information extraction",
     "year": 2024,
-    "image": "https://github.com/hitz-zentroa/GoLLIE/raw/main/assets/GoLLIE.png",
+    "image": "/icons/gollie.webp",
     "description": "A language model that follows annotation guidelines to extract information from text.",
     "contribution": "Co-developed GoLLIE as part of my research on language models and information extraction at HiTZ.",
     "links": [

@@ -20,6 +20,7 @@ Every menu item opens a complete page. The home page previews each of them, newe
 - `search.json` — search index, generated from `_data/`
 - `assets/css/main.css` — colors, type, layout, and light/dark themes
 - `assets/js/main.js` — theme preference, site search, publication filter, and the bio slider
+- `assets/fonts/` — the site's own copies of its typefaces, with their licences
 - `images/portrait-*` — home page portrait, resized from `images/Iker-box.jpg`; `images/social-card.jpg` — image shown when the site is shared
 - `assets/Iker-Garcia-Ferrero-CV.pdf` — downloadable public CV
 - `Iker-Garcia-Ferrero/index.html` — redirects the old homepage URL to the current homepage
@@ -29,7 +30,14 @@ Search, the publication filter, and the bio slider are optional JavaScript: with
 
 The bio slider compresses the text by dropping words, never by rewriting them. In `index.md`, `data-k` on a span is the highest slider level that keeps it, from 0 (only in the full text) to 4 (always shown). The page opens with the full text, and `main.js` then moves the slider to the middle.
 
-Colors come from the portrait: pale curtain blue, jacket navy, and the brass of the microphone as the only accent. The typefaces are Roboto Serif and Instrument Sans, loaded from Google Fonts. Dates are displayed only where known, with a year used when an exact date is unavailable.
+Colors come from the portrait: pale curtain blue, jacket navy, and the brass of the microphone as the only accent. The typefaces are Roboto Serif and Instrument Sans. Dates are displayed only where known, with a year used when an exact date is unavailable.
+
+The fonts are served from this site, so that opening a page does not contact Google. The files come from Google Fonts. Roboto Serif is cut down to the widths, weights, and sizes that the styles use, which takes its main file from 380 KB to between 60 and 75 KB per cut. To use another cut, make its file from the full font with [fontTools](https://github.com/fonttools/fonttools) and declare it at the top of `assets/css/main.css`. These commands made `roboto-serif-text.woff2`; the first one only makes the grid finer, so that rounding does not move any text:
+
+```bash
+fonttools ttLib.scaleUpem RobotoSerif.woff2 2000 --output-file=fine.woff2
+fonttools varLib.instancer fine.woff2 wdth=92 wght=400 opsz=12:32 -o roboto-serif-text.woff2
+```
 
 CSS and JavaScript URLs include the Jekyll build timestamp. Each deployment gets a new asset URL so a cached stylesheet or script from an earlier design cannot be reused with the new HTML.
 
@@ -59,4 +67,4 @@ Add publications and articles to the data files in reverse chronological order. 
 
 When replacing `images/avatar.jpg`, also update `Iker-Garcia-Ferrero/images/Iker.jpeg` so existing portrait links keep showing the same image. The legacy path serves an actual image so external image embeds continue to work.
 
-The AI4HF logo in `icons/ai4hf.svg` is the original vector logo from [AI4HF's website](https://www.ai4hf.com/). The `icons/*-mark.png` files are the symbols cropped from the full logos next to them, so that they stay readable at small sizes.
+The AI4HF logo in `icons/ai4hf.svg` is the original vector logo from [AI4HF's website](https://www.ai4hf.com/). The `icons/*-mark.png` files are the symbols cropped from the full logos next to them, so that they stay readable at small sizes. `icons/gollie.webp` is a smaller copy of the logo in the [GoLLIE repository](https://github.com/hitz-zentroa/GoLLIE), and `icons/conda.png` is the picture of the workshop's GitHub account.

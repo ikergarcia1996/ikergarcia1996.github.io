@@ -16,7 +16,7 @@
   text: Evaluation data has been compromised! A workshop on detecting, preventing, and addressing data contamination and fairly evaluating LLMs.
   label: Workshop website
   url: https://conda-workshop.github.io/
-  logo: https://avatars.githubusercontent.com/u/148342272?s=120
+  logo: /icons/conda.png
   logo_alt: CONDA
 
 - id: hardware-360

@@ -19,9 +19,10 @@
 
   {% seo %}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Roboto+Serif:ital,opsz,wdth,wght@0,20,92,400;0,20,92,600;0,144,76,480;1,20,92,400&amp;display=swap">
+  {% comment %} The cuts that every page shows first; main.css declares them all. {% endcomment %}
+  <link rel="preload" href="{{ '/assets/fonts/instrument-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/roboto-serif-title.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/roboto-serif-text.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
   {% comment %} Keep cached assets in sync with the HTML after each deployment. {% endcomment %}
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
