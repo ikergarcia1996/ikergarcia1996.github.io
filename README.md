@@ -27,7 +27,7 @@ Every menu item opens a complete page. The home page previews each of them, newe
 
 Search, the publication filter, and the bio slider are optional JavaScript: without it, the full biography, every publication, the year links, and the research summaries are still there.
 
-The bio slider compresses the text by dropping words, never by rewriting them. In `index.md`, `data-k` on a span is the highest slider level that keeps it, from 0 (only in the full text) to 4 (always shown).
+The bio slider compresses the text by dropping words, never by rewriting them. In `index.md`, `data-k` on a span is the highest slider level that keeps it, from 0 (only in the full text) to 4 (always shown). The page opens with the full text, and `main.js` then moves the slider to the middle.
 
 Colors come from the portrait: pale curtain blue, jacket navy, and the brass of the microphone as the only accent. The typefaces are Roboto Serif and Instrument Sans, loaded from Google Fonts. Dates are displayed only where known, with a year used when an exact date is unavailable.
 

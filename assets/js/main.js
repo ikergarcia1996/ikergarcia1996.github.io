@@ -81,7 +81,7 @@
       var animate = !reducedMotion.matches && bio.animate;
       var before = animate ? measure() : [];
       var oldSize = parseFloat(getComputedStyle(bio).fontSize);
-      var oldHeight = hero.offsetHeight;
+      var oldHeight = hero.getBoundingClientRect().height;
       if (ghosts) ghosts.remove();
       bio.classList.remove('is-moving');
       bio.dataset.level = level;
@@ -95,7 +95,7 @@
       ghosts = document.createElement('div');
       ghosts.className = 'bio-ghosts';
       ghosts.setAttribute('aria-hidden', 'true');
-      var moves = [hero.animate([{ height: oldHeight + 'px' }, { height: hero.offsetHeight + 'px' }], { duration: 460, easing: 'cubic-bezier(.3,.7,.2,1)' })];
+      var moves = [hero.animate([{ height: oldHeight + 'px' }, { height: hero.getBoundingClientRect().height + 'px' }], { duration: 460, easing: 'cubic-bezier(.3,.7,.2,1)' })];
       bio.classList.add('is-moving');
       words.forEach(function (word, i) {
         var from = before[i], to = after[i];
@@ -121,9 +121,64 @@
         if (ghosts === layer) bio.classList.remove('is-moving');
       });
     };
-    range.value = bio.dataset.level;
-    range.addEventListener('input', function () { setLevel(range.value); });
+    // The handle follows the pointer freely and settles on a stop when it is let go; the text
+    // only knows the five levels. The keys move one level at a time.
+    var slider = range.parentElement;
+    var opening = false;
+    var follow = function () {
+      slider.style.setProperty('--at', range.value / range.max);
+      setLevel(String(Math.round(range.value)));
+    };
+    var drag = function () { slider.classList.add('is-dragged'); };
+    var settle = function () {
+      opening = false;
+      slider.classList.remove('is-dragged');
+      range.removeEventListener('pointermove', drag);
+      range.value = Math.round(range.value);
+      range.step = 1;
+      follow();
+    };
+    range.addEventListener('pointerdown', function () {
+      opening = false;
+      range.step = 'any';
+      range.addEventListener('pointermove', drag);
+      window.addEventListener('pointerup', settle, { once: true });
+      window.addEventListener('pointercancel', settle, { once: true });
+    });
+    range.addEventListener('keydown', settle);
+    range.addEventListener('input', follow);
+
+    // On opening, the full bio shows for a second and then the slider moves itself to the middle,
+    // unless someone takes it. The clock only runs while the slider is on screen, so that the page
+    // never moves under a reader who has already scrolled past.
+    var middle = range.max / 2;
+    range.value = 0;
     report();
+    if (reducedMotion.matches) {
+      range.value = middle;
+      follow();
+    } else {
+      opening = true;
+      range.step = 'any';
+      var onScreen, elapsed = 0, last = 0;
+      var move = function (now) {
+        if (!opening || !onScreen) { last = 0; return; }
+        if (last) elapsed += Math.min(now - last, 100); // a hidden tab stops the clock too
+        last = now;
+        var t = Math.min(Math.max((elapsed - 1000) / 1600, 0), 1);
+        range.value = middle * t * t * (3 - 2 * t);
+        if (t === 1) { settle(); return; }
+        follow();
+        requestAnimationFrame(move);
+      };
+      document.fonts.ready.then(function () {
+        new IntersectionObserver(function (entries, observer) {
+          onScreen = entries[0].isIntersecting;
+          if (!opening) observer.disconnect();
+          else if (onScreen) requestAnimationFrame(move);
+        }, { threshold: 1 }).observe(slider);
+      });
+    }
   }
 
   /* ---- Publications: filter by text, first author, or available artifacts ----- */

@@ -223,7 +223,7 @@ code {
 }
 .logo.is-navy { background: #0e1830; }
 
-/* The microphone: marks the current page, the current job, and the slider. */
+/* The microphone: marks the current page and the current job. */
 .now {
   display: inline-block;
   width: .5rem;
@@ -351,10 +351,9 @@ html:not(.js) .header-tools { display: none; }
     -webkit-mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / .1) 8%, rgb(0 0 0 / .6) 21%, #000 34%);
     mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / .1) 8%, rgb(0 0 0 / .6) 21%, #000 34%);
   }
-  .hero-text { padding-block: clamp(2.5rem, 4.6vw, 4.25rem) 2.5rem; }
+  .hero-text { padding-block: clamp(2.25rem, 4vw, 3.6rem) 1.6rem; }
   .hero-text > :not(h1) { max-width: min(37.5rem, 50vw - var(--gutter) + .5rem); }
   .hero h1 { white-space: nowrap; }
-  .js .bio { min-height: clamp(11.5rem, 17.2vw, 15.5rem); } /* the shorter versions keep the hero at one height */
 }
 
 /* ---- The bio that compresses ----------------------------------------------- */
@@ -364,11 +363,14 @@ html:not(.js) .header-tools { display: none; }
   color: var(--heading);
   text-wrap: pretty;
 }
+.js .bio { margin-top: .8rem; }
 .bio p { margin: 0 0 .7em; }
 .bio p:last-child { margin-bottom: 0; }
 .bio [data-from] { display: none; }
 .bio .w { white-space: nowrap; }
 .bio.is-moving .w { display: inline-block; transform-origin: 0 0; will-change: transform; }
+.bio a { transition: text-decoration-color .3s ease; }
+.bio.is-moving a { text-decoration-color: transparent; transition: none; } /* only the spaces would be underlined */
 
 .js .bio[data-level="1"] [data-k="0"],
 .js .bio[data-level="2"] :is([data-k="0"], [data-k="1"]),
@@ -388,6 +390,14 @@ html:not(.js) .header-tools { display: none; }
   line-height: 1.14;
   letter-spacing: -.014em;
 }
+/* On wide screens every version fits the same box, so that nothing around the text moves with it. */
+@media (min-width: 54.01em) {
+  .js .bio { min-height: max(21.4rem, 49.2rem - 35vw); font-size: .94rem; line-height: 1.5; }
+  .js .bio p { margin-bottom: .55em; }
+  .js .bio[data-level="1"] { font-size: 1.06rem; line-height: 1.5; }
+  .js .bio[data-level="2"] { font-size: clamp(1.35rem, 1.72vw, 1.5rem); }
+  .js .bio[data-level="3"] { font-size: clamp(1.65rem, 2.2vw, 1.95rem); }
+}
 .bio-ghosts { position: absolute; inset: 0; pointer-events: none; }
 .bio-ghosts span { position: absolute; white-space: nowrap; font-family: var(--font-serif); color: var(--heading); }
 
@@ -397,46 +407,53 @@ html:not(.js) .header-tools { display: none; }
   flex-wrap: wrap;
   align-items: center;
   gap: .4rem 1.1rem;
-  margin-top: 1.7rem;
+  margin-top: .9rem;
   font-size: .97rem;
   color: var(--text);
 }
 .bio-control label { font-weight: 550; color: var(--heading); }
-.bio-control output { min-width: 8.5rem; color: var(--text-muted); font-variant-numeric: lining-nums tabular-nums; }
-.bio-control input {
-  --track: color-mix(in srgb, var(--heading) 42%, transparent);
-  -webkit-appearance: none;
-  appearance: none;
-  flex: 1 1 9rem;
+.bio-control output { min-width: 7.5rem; color: var(--text-muted); font-variant-numeric: lining-nums tabular-nums; }
+/* The handle is drawn here, so that it can glide, and it gets narrower as the bio does. --at runs
+   from 0 (full) to 1 (one line). The real slider lies on top, invisible: mouse, touch, keys and
+   screen readers all use that one. Its thumb is as wide as the handle at its widest, and it reaches
+   as far past the end as the handle shrinks, so that the two centers always match. */
+@property --at { syntax: "<number>"; inherits: true; initial-value: 0; }
+.bio-slider {
+  --wide: 2.75rem;
+  --narrow: 1.125rem;
+  --stop: var(--heading) 2px, transparent 2.5px;
+  --run: calc(100% - (var(--wide) + var(--narrow)) / 2);
+  position: relative;
+  flex: 1 1 7rem;
   max-width: 14rem;
   height: 2.75rem;
-  margin: 0;
-  cursor: pointer;
-  /* A line with five stops, placed where the thumb can rest */
-  --stop: radial-gradient(circle, var(--track) 3px, transparent 3.5px);
-  background: var(--stop), var(--stop), var(--stop), var(--stop), var(--stop), linear-gradient(var(--track), var(--track));
-  background-repeat: no-repeat;
-  background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, 8px 8px, calc(100% - 1.4rem) 2px;
-  background-position:
-    calc(.7rem - 4px) 50%, calc(25% + .35rem - 2px) 50%, 50% 50%,
-    calc(75% - .35rem + 2px) 50%, calc(100% - .7rem + 4px) 50%, 50% 50%;
+  /* The stops still ahead; the filled part of the track covers the others */
+  background:
+    radial-gradient(circle at calc(var(--wide) / 2 + var(--run) * .25), var(--stop)),
+    radial-gradient(circle at calc(var(--wide) / 2 + var(--run) * .5), var(--stop)),
+    radial-gradient(circle at calc(var(--wide) / 2 + var(--run) * .75), var(--stop)),
+    radial-gradient(circle at calc(var(--wide) / 2 + var(--run)), var(--stop));
+  transition: --at .35s cubic-bezier(.3, .7, .2, 1);
 }
-.bio-control input::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 1.4rem;
-  height: 1.4rem;
-  border: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, #f3d9ac, #cfa264 48%, #a8763a);
-  box-shadow: 0 2px 6px rgb(14 24 48 / .35);
+.bio-slider.is-dragged { transition-duration: .1s; } /* a click glides; a drag stays close to the pointer */
+.bio-slider::before,
+.bio-slider::after,
+.bio-slider i { content: ""; position: absolute; top: 50%; height: 6px; translate: 0 -50%; border-radius: 99px; background: var(--heading); }
+.bio-slider::before { left: 0; width: calc(var(--at) * (100% - var(--narrow)) - 4px); }
+.bio-slider::after { right: 0; width: calc((1 - var(--at)) * (100% - var(--wide)) - 4px); opacity: .2; }
+.bio-slider i {
+  left: calc(var(--at) * (100% - var(--narrow)));
+  right: calc((1 - var(--at)) * (100% - var(--wide)));
+  height: var(--narrow);
+  transition: background-color .15s ease;
 }
-.bio-control input::-moz-range-thumb {
-  width: 1.4rem;
-  height: 1.4rem;
-  border: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, #f3d9ac, #cfa264 48%, #a8763a);
-  box-shadow: 0 2px 6px rgb(14 24 48 / .35);
+.bio-slider input { position: absolute; inset: 0 auto auto 0; z-index: 1; width: calc(100% + (var(--wide) - var(--narrow)) / 2); height: 100%; margin: 0; opacity: 0; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.bio-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--wide); height: 2.75rem; }
+.bio-slider input::-moz-range-thumb { width: var(--wide); height: 2.75rem; border: 0; }
+.bio-slider input:focus-visible + i { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (hover: hover) { .bio-slider input:hover + i { background: var(--link); } }
+@media (forced-colors: active) { /* high-contrast mode would erase the backgrounds, and with them the slider */
+  .bio-slider::before, .bio-slider::after, .bio-slider i { forced-color-adjust: none; background: CanvasText; }
 }
 
 /* ---- Home: quick links ----------------------------------------------------- */
@@ -786,7 +803,7 @@ html:not(.js) .header-tools { display: none; }
   .search-field { max-width: none; flex-basis: 100%; }
   #search-status { margin-left: 0; }
   .post-page .main-content { padding-inline: 1.25rem; }
-  .bio-control input { flex: 1 1 100%; max-width: none; order: 3; }
+  .bio-slider { flex: 1 1 100%; max-width: none; order: 3; }
   .js .bio-control { justify-content: space-between; }
   .bio-control output { min-width: 0; }
 }

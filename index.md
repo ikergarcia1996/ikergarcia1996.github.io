@@ -17,18 +17,19 @@ home: true
     {% comment %}
       The bio compresses by dropping tokens, never by rewriting. data-k is the highest level
       (0 full … 4 one line) at which a span is kept; data-from="1" is punctuation that is
-      only needed once the words after it are gone. Without JavaScript the full text shows.
+      only needed once the words after it are gone. The page opens at 0 and main.js moves the
+      slider to 2. Without JavaScript the full text shows.
     {% endcomment %}
-    <div class="bio" data-bio data-level="2">
+    <div class="bio-control">
+      <label for="bio-range">Compress this bio</label>
+      <span class="bio-slider"><input id="bio-range" type="range" min="0" max="4" step="1" value="0"><i></i></span>
+      <output id="bio-count" for="bio-range" aria-live="off"></output>
+    </div>
+    <div class="bio" data-bio data-level="0">
       <p><span data-k="4">I train, compress, and optimize</span> <span data-k="3">large-scale</span> <span data-k="4">foundation models for</span> <span data-k="3">both</span> <span data-k="4">language and vision.</span></p>
       <p data-k="1">PhD in Natural Language Processing from the <a href="https://www.ehu.eus/en/en-home">University of the Basque Country<span data-k="0"> UPV/EHU</span></a><span data-from="1">.</span><span data-k="0">, developed at the <a href="https://www.ixa.eus/?language=en">IXA Group</a> and the <a href="https://www.hitz.eus/">HiTZ Basque Center for Language Technologies</a>.</span></p>
       <p data-k="3"><span data-k="0">My work spans large-scale training, efficient inference, and model compression.</span> <span data-k="2">At HiTZ I trained <a href="https://arxiv.org/abs/2506.07597">Latxa</a> <span data-k="1">on the <a href="https://leonardo-supercomputer.cineca.eu/hpc-system/">Leonardo Supercomputer</a></span> using up to 512 GPUs<span data-from="1">.</span><span data-k="0"> across 128 nodes.</span></span> <span data-k="2">At <a href="https://www.krea.ai">Krea</a> I optimized fine-tuning pipelines for image and video diffusion models<span data-from="1">.</span><span data-k="0"> with distributed techniques such as FSDP2.</span></span> <span data-k="2">At Multiverse Computing I have been training a proprietary model from scratch for European languages and adapting other models to the EU market<span data-k="1"> and its languages</span>.</span> <span data-k="3">Today, I work on physical AI models.</span></p>
       <p data-k="1"><a href="https://www.goexponential.org/directory/fellows/iker-garcia-ferrero">Exponential Fellow 2025</a>. In my free time I build <a href="https://veridika.ai">veridika.ai</a><span data-from="1">.</span><span data-k="0">, an AI agent framework for real-time fact-checking.</span></p>
-    </div>
-    <div class="bio-control">
-      <label for="bio-range">Compress this bio</label>
-      <input id="bio-range" type="range" min="0" max="4" step="1" value="2">
-      <output id="bio-count" for="bio-range"></output>
     </div>
   </div>
 </section>
