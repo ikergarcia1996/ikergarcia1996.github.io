@@ -22,14 +22,17 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
     syncThemeButton();
   });
-  media.addEventListener('change', function (event) {
+  // The visitor's own choice or, without one, the setting of the device.
+  function syncTheme() {
     var choice = null;
     try { choice = localStorage.getItem('theme'); } catch (e) {}
-    if (choice !== 'light' && choice !== 'dark') {
-      root.setAttribute('data-theme', event.matches ? 'dark' : 'light');
-      syncThemeButton();
-    }
-  });
+    if (choice !== 'light' && choice !== 'dark') choice = media.matches ? 'dark' : 'light';
+    root.setAttribute('data-theme', choice);
+    syncThemeButton();
+  }
+  media.addEventListener('change', syncTheme);
+  // The Back button can bring a page back as it was left, before the theme was switched on another one.
+  window.addEventListener('pageshow', function (event) { if (event.persisted) syncTheme(); });
 
   /* ---- Home: the header shows the name once the large one has scrolled away -- */
   var name = document.getElementById('name');
