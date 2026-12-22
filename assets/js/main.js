@@ -154,6 +154,7 @@
     var middle = range.max / 2;
     range.value = 0;
     report();
+    window.addEventListener('load', report); // Safari can run this script before the styles that hide words arrive
     if (reducedMotion.matches) {
       range.value = middle;
       follow();
