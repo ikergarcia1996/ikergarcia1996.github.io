@@ -34,11 +34,13 @@ The bio slider compresses the text by dropping words, never by rewriting them. I
 
 Colors come from the portrait: pale curtain blue, jacket navy, and the brass of the microphone as the only accent. The typefaces are Roboto Serif and Instrument Sans. Dates are displayed only where known, with a year used when an exact date is unavailable.
 
-The fonts are served from this site, so that opening a page does not contact Google. The files come from Google Fonts. Roboto Serif is cut down to the widths, weights, and sizes that the styles use, which takes its main file from 380 KB to between 60 and 75 KB per cut. To use another cut, make its file from the full font with [fontTools](https://github.com/fonttools/fonttools) and declare it at the top of `assets/css/main.css`. These commands made `roboto-serif-text.woff2`; the first one only makes the grid finer, so that rounding does not move any text:
+The fonts and KaTeX are served from this site, so that opening a page does not contact any other server. The fonts come from Google Fonts. Roboto Serif is cut down to the widths, weights, sizes, and features that the styles use, which takes its main file from 380 KB to about 50 KB per cut. To use another cut, make its file from the full font with [fontTools](https://github.com/fonttools/fonttools) and declare it at the top of `assets/css/main.css`. These commands made `roboto-serif-text.woff2`. The first one only makes the grid finer, so that rounding does not move any text. The last one drops what the site does not use, such as fractions; without `--glyph-names`, macOS would draw small text differently:
 
 ```bash
 fonttools ttLib.scaleUpem RobotoSerif.woff2 2000 --output-file=fine.woff2
-fonttools varLib.instancer fine.woff2 wdth=92 wght=400 opsz=12:32 -o roboto-serif-text.woff2
+fonttools varLib.instancer fine.woff2 wdth=92 wght=400 opsz=12:32 -o cut.woff2
+fonttools subset cut.woff2 --unicodes='*' --layout-features=kern,mark,mkmk,liga,locl,ccmp,lnum \
+  --glyph-names --name-IDs='*' --flavor=woff2 --output-file=roboto-serif-text.woff2
 ```
 
 CSS and JavaScript URLs include the Jekyll build timestamp. Each deployment gets a new asset URL so a cached stylesheet or script from an earlier design cannot be reused with the new HTML.
