@@ -14,13 +14,14 @@ Every menu item opens a complete page. The home page previews each of them, newe
 - `_data/tools.yml` — research software and personal projects
 - `_data/career.yml`, `_data/outreach.yml` — experience, education, awards, talks, and teaching
 - `_data/profiles.json` — profile links in the home page and the footer
-- `blog/` — posts hosted on this site, using `_layouts/post.html`; a post's `styles` and `scripts` front matter loads its own CSS and JS (e.g. `assets/css/post.css`, `assets/js/chunked-kl.js`). List each post in `_data/writing.json` with a site-relative URL. Adding `post-essay` to a post's `page_class` and loading `assets/css/post-essay.css` after `post.css` gives it the essay look: serif text on a white page, a contents list and notes in the margins, and numbered figures on tinted panels.
+- `blog/` — posts hosted on this site, using `_layouts/post.html`; a post's `styles` and `scripts` front matter loads its own CSS and JS (e.g. `assets/css/post.css`, `assets/js/chunked-kl.js`), and `math: true` sets its formulas, written as `$$…$$` on a line of their own or `\(…\)` inside the text. List each post in `_data/writing.json` with a site-relative URL. Adding `post-essay` to a post's `page_class` and loading `assets/css/post-essay.css` after `post.css` gives it the essay look: serif text on a white page, a contents list and notes in the margins, and numbered figures on tinted panels.
 - `_layouts/`, `_includes/` — shared layout and reusable content templates
 - `_includes/figures/` — one drawing per blog post, used in every list of posts. Name it in the post's `figure` field in `_data/writing.json`. The drawings take their colors from CSS, so they follow the light and dark themes.
 - `search.json` — search index, generated from `_data/`
 - `assets/css/main.css` — colors, type, layout, and light/dark themes
 - `assets/js/main.js` — theme preference, site search, publication filter, and the bio slider
 - `assets/fonts/` — the site's own copies of its typefaces, with their licences
+- `assets/katex-0.16.11/` — [KaTeX](https://katex.org/), which sets the formulas: files from the `dist` folder of its npm package, unchanged, with only the WOFF2 fonts
 - `images/portrait-*` — home page portrait, resized from `images/Iker-box.jpg`; `images/social-card.jpg` — image shown when the site is shared
 - `assets/Iker-Garcia-Ferrero-CV.pdf` — downloadable public CV
 - `Iker-Garcia-Ferrero/index.html` — redirects the old homepage URL to the current homepage

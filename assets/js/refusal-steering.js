@@ -917,12 +917,6 @@
   function boot() {
     var body = document.querySelector('.post-body');
     if (!body) return;
-    if (window.renderMathInElement) {
-      window.renderMathInElement(body, {
-        delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\(', right: '\\)', display: false }],
-        throwOnError: false
-      });
-    }
     initToc(body);
     [['#fig-chat', initChat], ['#fig-steer', initSteer], ['#fig-inside', initInside], ['#fig-results', initResults],
       ['#fig-release', initRelease], ['#fig-induce', initInduce]]

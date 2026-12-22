@@ -31,5 +31,12 @@ layout: default
   <div class="post-tiles">{% assign shown = 0 %}{% for post in site.data.writing %}{% if shown < 3 and post.links.first.url != page.url %}{% include writing.html post=post variant='tile' %}{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}</div>
 </aside>
 
+{% if page.math %}
+{% comment %} Formulas. Their stylesheet is in head.html. {% endcomment %}
+{% assign katex = '/assets/katex-0.16.11' | relative_url %}
+<script src="{{ katex }}/katex.min.js" defer></script>
+<script src="{{ katex }}/contrib/auto-render.min.js" defer></script>
+<script src="{{ '/assets/js/math.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% endif %}
 {% for script in page.scripts %}<script src="{% if script contains '://' %}{{ script }}{% else %}{{ script | relative_url }}?v={{ site.time | date: '%s' }}{% endif %}" defer></script>
 {% endfor %}

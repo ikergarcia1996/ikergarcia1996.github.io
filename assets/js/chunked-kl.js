@@ -890,12 +890,6 @@
 
   // ---- Boot -------------------------------------------------------------------
   function boot() {
-    if (window.renderMathInElement) {
-      window.renderMathInElement(document.querySelector('.post-body'), {
-        delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\(', right: '\\)', display: false }],
-        throwOnError: false
-      });
-    }
     var figures = [
       ['#fig-wall', initWall], ['#fig-row', initRow], ['#fig-kernel', initKernel],
       ['#fig-32k', initLLM], ['#fig-bench', initBench], ['#fig-chunk', initChunk]
