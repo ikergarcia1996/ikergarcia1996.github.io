@@ -19,16 +19,17 @@
 
   {% seo %}
 
-  {% comment %} The cuts that every page shows first; main.css declares them all. {% endcomment %}
-  <link rel="preload" href="{{ '/assets/fonts/instrument-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ '/assets/fonts/roboto-serif-title.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ '/assets/fonts/roboto-serif-text.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-
   {% comment %} Keep cached assets in sync with the HTML after each deployment. {% endcomment %}
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.math %}<link rel="stylesheet" href="{{ '/assets/katex-0.16.11/katex.min.css' | relative_url }}">{% endif %}
   {% for sheet in page.styles %}<link rel="stylesheet" href="{% if sheet contains '://' %}{{ sheet }}{% else %}{{ sheet | relative_url }}?v={{ site.time | date: '%s' }}{% endif %}">
   {% endfor %}
+
+  {% comment %} The cuts that every page shows first; main.css declares them all.
+  They come after the stylesheets, because GitHub would send both at once and the text would wait longer. {% endcomment %}
+  <link rel="preload" href="{{ '/assets/fonts/instrument-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/roboto-serif-title.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/roboto-serif-text.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32.png' | relative_url }}">
   <link rel="icon" type="image/png" sizes="180x180" href="{{ '/images/favicon-180.png' | relative_url }}">
