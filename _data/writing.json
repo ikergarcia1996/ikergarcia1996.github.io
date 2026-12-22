@@ -29,6 +29,23 @@
     "date": "2026-12-03"
   },
   {
+    "title": "Automating the experiment cycle: inside our model factory",
+    "authors": "Diogo Andrade, Jose Luis Cantarero, Severino Da Dalt, Jezabel Garcia, Iker García-Ferrero, Ali Hashemi, Muhammad Ibrahim, Rakesh Nara, Mikail Okyay, Iñigo Pikabea, Bakbergen Ryskulov, Avyav Kumar Singh, Antonio Tiene.",
+    "summary": "Inside Multiverse Computing's model factory: one system for data, training and evaluation, where every output carries a record of how it was made and coding agents run much of the routine experiment work.",
+    "links": [
+      {
+        "label": "Blog Post",
+        "url": "https://multiversecomputing.com/model-factory"
+      },
+      {
+        "label": "Demo",
+        "url": "https://multiversecomputing.com/model-factory/demo"
+      }
+    ],
+    "publisher": "Multiverse Computing",
+    "date": "2026-11"
+  },
+  {
     "title": "Optimizing KL loss: how to fit long context distillation into your VRAM",
     "authors": "Iker García-Ferrero. Based on joint work with Bakbergen Ryskulov, David Montero, David Jansen, Ali Hashemi, Jezabel R. Garcia, Antonio Tiene, Román Orús.",
     "summary": "An interactive walkthrough of a KL loss kernel that computes exact distillation losses and gradients chunk by chunk, without storing the vocabulary-sized logits: 11.6× less memory and 3.3× faster at 256K tokens.",

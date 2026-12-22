@@ -9,7 +9,7 @@ The site uses the original blue banner and page tabs. Every tab opens a complete
 - `index.md` — biography, profile, six featured models, background timeline, and contact
 - `_data/projects.json` — shared model descriptions and personal contributions
 - `_data/publications.json` — complete publication archive, with optional research summaries
-- `_data/writing.json` — shared articles, summaries, and verified publication dates
+- `_data/writing.json` — shared articles, summaries, and verified publication dates (`YYYY-MM-DD`, or `YYYY-MM` when the source only gives a month)
 - `publications.md`, `software.md`, `experience.md`, `dissemination.md`, `blog.md` — full archives
 - `blog/` — posts hosted on this site, using `_layouts/post.html`; a post's `styles` and `scripts` front matter loads its own CSS and JS (e.g. `assets/css/post.css`, `assets/js/chunked-kl.js`). List each post in `_data/writing.json` with a site-relative URL. Adding `post-essay` to a post's `page_class` and loading `assets/css/post-essay.css` after `post.css` gives it the essay look: serif text on a white page, a contents list and notes in the margins, and numbered figures on gray panels.
 - `_layouts/`, `_includes/` — shared layout and reusable content templates
